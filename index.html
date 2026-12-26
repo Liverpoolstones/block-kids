@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>BLOCK KIDS 2.0.3</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>BLOCK KIDS 2.1.0</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}body{padding:16px;overscroll-behavior:none}.app{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:13px}.head{display:flex;justify-content:space-between;align-items:center}.title{font-size:23px;font-weight:900}.sub,.hint{font-size:12px;color:#aab6c8}.pill{background:#26354e;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.scores{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel{background:#1b293d;border:1px solid #33445d;border-radius:15px;padding:12px}.score{text-align:center}.score small{display:block;color:#aab6c8;font-weight:700}.score strong{font-size:30px}.boardwrap{display:flex;flex-direction:column;gap:9px;position:relative}.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.board{width:100%;aspect-ratio:1;display:block;touch-action:none;border-radius:5px;background:#152237}.message{text-align:center;min-height:22px;font-size:13px;font-weight:700;color:#dce8f7}.pieces{display:flex;justify-content:space-around;align-items:center;gap:5px;min-height:105px}.piece{width:105px;height:105px;display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(5,16px);gap:3px;align-content:center;justify-content:center;padding:7px;border-radius:12px;border:2px solid transparent;background:#25364e;touch-action:none;user-select:none;-webkit-user-select:none}.piece.dragging{opacity:.35;border-color:#60a5fa}.piece.empty{opacity:.12}.mini{width:16px;height:16px;border-radius:3px;pointer-events:none}.sound-toggle{border:1px solid #52647e;background:#26354e;color:#eaf2ff;border-radius:20px;padding:8px 11px;font-size:12px;font-weight:800;white-space:nowrap}.sound-toggle.on{background:#245b61;border-color:#4fd1c5;color:#d7fffa}.actions{display:flex;gap:9px}.btn{border:0;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:800;background:#3984ed;color:white;flex:1}.btn.alt{background:#26354e;border:1px solid #40516b;flex:0 0 auto}.hint{text-align:center;line-height:1.5}.hidden{display:none!important}.over{text-align:center;position:absolute;z-index:5;left:8px;right:8px;top:38px;bottom:42px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,24,42,.94);border:2px solid #64748b;box-shadow:0 12px 40px #0009;backdrop-filter:blur(7px)}.over strong{font-size:25px}.over .btn{margin-top:14px;width:100%;animation:pulse 1.25s ease-in-out infinite}.over.show{animation:popIn .55s cubic-bezier(.2,1.4,.4,1)}.over .trophy{font-size:52px;animation:bounce 1s ease-in-out infinite}.over .result-score{font-size:42px;font-weight:950;color:#facc15;margin:8px 0;text-shadow:0 3px 18px #facc1566}.over .record{color:#fbbf24;font-weight:900;font-size:16px;animation:glow .8s ease-in-out infinite alternate}.combo{font-size:14px;font-weight:900;color:#facc15;min-height:20px;text-align:center;letter-spacing:.5px}.combo.burst{animation:comboPop .55s cubic-bezier(.2,1.5,.4,1)}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-15px;width:8px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}.over .sub{font-size:14px;line-height:1.7}.gameover-title{display:block;font-size:clamp(30px,8vw,44px)!important;letter-spacing:3px;color:#fb7185;text-shadow:0 3px 0 #7f1d1d,0 0 22px #fb718577;animation:gameoverPulse 1.1s ease-in-out infinite alternate}.over-actions{display:flex;justify-content:center;gap:16px;margin:18px auto 4px}.over-choice{width:112px;min-height:82px;border:1px solid #52647e;border-radius:16px;background:#26354e;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}.over-choice .choice-icon{font-size:34px;line-height:1}.over-choice.restart{background:linear-gradient(145deg,#2563eb,#1d4ed8);border-color:#60a5fa;box-shadow:0 5px 18px #2563eb55;animation:pulse 1.3s ease-in-out infinite}.over-choice.stop{background:#26354e}.over-choice:active{transform:scale(.94)}@keyframes gameoverPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.25)}}@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes comboPop{0%{transform:scale(.5);opacity:0}65%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}@keyframes glow{from{text-shadow:0 0 2px #facc15}to{text-shadow:0 0 15px #facc15}}@keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
 </style></head><body><main class="app" id="app">
-<div class="head"><div><div class="title">🧩 BLOCK KIDS</div><div class="sub">つかんで、運んで、離すだけ！</div></div><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><span class="pill">SAFARI TEST 2.0.3</span></div>
+<div class="head"><div><div class="title">🧩 BLOCK KIDS</div><div class="sub">つかんで、運んで、離すだけ！</div></div><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><span class="pill">SAFARI TEST 2.1.0</span></div>
 <div class="scores"><div class="panel score"><small>SCORE</small><strong id="score">0</strong></div><div class="panel score"><small>BEST SCORE</small><strong id="best">0</strong></div></div>
 <section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><canvas id="board" class="board" width="600" height="600"></canvas><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
 <section class="panel"><div class="bar"><span>ブロックを選ぼう</span><span class="sub">3つ使うと新しいセット</span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
 <div class="actions"><button class="btn" id="new">↻ 新しいゲーム</button><button class="btn alt" id="help">遊び方</button></div>
-<section class="panel hidden" id="helptext"><b>遊び方</b><ol><li>下のブロックを指で押さえる。</li><li>押さえたまま盤面へ運ぶ。</li><li>緑色の表示を確認する。</li><li>指を離すと配置される！</li><li>縦・横の10マスが揃うと消えるよ。</li></ol></section>
+<section class="panel hidden" id="helptext"><b>遊び方</b><ol><li>下のブロックを指で押さえる。</li><li>押さえたまま盤面へ運ぶ。</li><li>緑色の表示を確認する。</li><li>指を離すと配置される！</li><li>縦・横の8マスが揃うと消えるよ。</li></ol></section>
 
 </main>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
-const S=600,N=10,G=5,C=(S-G*9)/10;
-const colors=['#f97316','#38bdf8','#a78bfa','#34d399','#f472b6','#facc15','#fb7185'];
+const S=600,N=8,G=5,C=(S-G*(N-1))/N;
+const colors=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00','#ff4d6d'];
 const shapes=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[0,2],[1,1]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,1],[2,2]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],[[0,0],[0,1],[0,2],[1,1]]];
 let board,score,lines,pieces,drag=null,preview=null,ended=false,best=0,raf=0,combo=0,runBest=0;let gameOverAnimating=false,gameOverStart=0,gameOverTimer=null;
 let audioCtx=null,masterGain=null,musicGain=null,fxGain=null,musicOn=false,musicTimer=null;
@@ -147,8 +147,8 @@ function playGameOverCue(){
 try{best=+(localStorage.getItem('blockKidsBest')||0)}catch(e){}
 $('best').textContent=best;
 function rand(shape=null){return {shape:(shape||shapes[Math.floor(Math.random()*shapes.length)]).map(p=>p.slice()),color:colors[Math.floor(Math.random()*colors.length)]}}
-function fits(shape,r,c){return shape.every(([y,x])=>r+y>=0&&r+y<10&&c+x>=0&&c+x<10&&!board[r+y][c+x])}
-function canPlace(shape){for(let r=0;r<10;r++)for(let c=0;c<10;c++)if(fits(shape,r,c))return true;return false}
+function fits(shape,r,c){return shape.every(([y,x])=>r+y>=0&&r+y<N&&c+x>=0&&c+x<N&&!board[r+y][c+x])}
+function canPlace(shape){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(shape,r,c))return true;return false}
 function setHasFullSequence(set){
   // Search all piece orders and legal placements, including line clears.
   const initial=board.map(row=>row.map(Boolean));
@@ -159,15 +159,15 @@ function setHasFullSequence(set){
     if(memo.has(key))return false;
     for(let k=0;k<remaining.length;k++){
       const index=remaining[k],shape=set[index].shape;
-      for(let r=0;r<10;r++)for(let c=0;c<10;c++){
-        if(!shape.every(([y,x])=>r+y<10&&c+x<10&&!cells[r+y][c+x]))continue;
+      for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+        if(!shape.every(([y,x])=>r+y<N&&c+x<N&&!cells[r+y][c+x]))continue;
         const next=cells.map(row=>row.slice());
         shape.forEach(([y,x])=>next[r+y][c+x]=true);
         const fullRows=[] , fullCols=[];
-        for(let y=0;y<10;y++)if(next[y].every(Boolean))fullRows.push(y);
-        for(let x=0;x<10;x++)if(next.every(row=>row[x]))fullCols.push(x);
-        fullRows.forEach(y=>{for(let x=0;x<10;x++)next[y][x]=false;});
-        fullCols.forEach(x=>{for(let y=0;y<10;y++)next[y][x]=false;});
+        for(let y=0;y<N;y++)if(next[y].every(Boolean))fullRows.push(y);
+        for(let x=0;x<N;x++)if(next.every(row=>row[x]))fullCols.push(x);
+        fullRows.forEach(y=>{for(let x=0;x<N;x++)next[y][x]=false;});
+        fullCols.forEach(x=>{for(let y=0;y<N;y++)next[y][x]=false;});
         const rest=remaining.filter(v=>v!==index);
         if(visit(next,rest))return true;
       }
@@ -190,14 +190,14 @@ function makePieceSet(){
 function draw(){
   raf=0;ctx.clearRect(0,0,S,S);
   const now=performance.now();
-  for(let r=0;r<10;r++){
+  for(let r=0;r<N;r++){
     let progress=0;
     if(gameOverAnimating){
       const elapsed=now-gameOverStart-r*105;
       progress=Math.max(0,Math.min(1,elapsed/260));
     }
     const shift=progress*(C+G)*.82;
-    for(let c=0;c<10;c++){
+    for(let c=0;c<N;c++){
       const x=c*(C+G),y=r*(C+G)-shift;
       ctx.fillStyle=board[r][c]||'#34445b';
       ctx.globalAlpha=(board[r][c]?1:.52)*(1-progress*.22);
@@ -213,11 +213,11 @@ function draw(){
 function requestDraw(){if(!raf)raf=requestAnimationFrame(draw)}
 function renderPieces(){let el=$('pieces');el.innerHTML='';pieces.forEach((p,i)=>{let b=document.createElement('div');b.className='piece'+(!p?' empty':'')+(drag&&drag.i===i?' dragging':'');b.dataset.index=i;for(let y=0;y<5;y++)for(let x=0;x<5;x++){let d=document.createElement('span');d.className='mini';if(p&&p.shape.some(([a,z])=>a===y&&z===x))d.style.background=p.color;else d.style.visibility='hidden';b.appendChild(d)}el.appendChild(b)})}
 function update(){ $('score').textContent=score;$('best').textContent=best;$('lines').textContent='消したライン：'+lines }
-function locate(x,y){let q=canvas.getBoundingClientRect(),px=(x-q.left)*S/q.width,py=(y-q.top)*S/q.height;if(px<0||py<0||px>=S||py>=S)return null;let c=Math.floor(px/(C+G)),r=Math.floor(py/(C+G));if(r>9||c>9||px-c*(C+G)>C||py-r*(C+G)>C)return null;return {r,c}}
+function locate(x,y){let q=canvas.getBoundingClientRect(),px=(x-q.left)*S/q.width,py=(y-q.top)*S/q.height;if(px<0||py<0||px>=S||py>=S)return null;let c=Math.floor(px/(C+G)),r=Math.floor(py/(C+G));if(r>=N||c>=N||px-c*(C+G)>C||py-r*(C+G)>C)return null;return {r,c}}
 function start(i,x,y,rect){if(ended||drag||!pieces[i])return;let col=Math.floor((x-rect.left-7)/19),row=Math.floor((y-rect.top-7)/19),p=pieces[i];let off=p.shape.find(([a,b])=>a===row&&b===col);if(!off)off=p.shape.reduce((best,v)=>Math.hypot(v[0]-row,v[1]-col)<Math.hypot(best[0]-row,best[1]-col)?v:best);drag={i,oy:off[0],ox:off[1]};renderPieces();$('message').textContent='そのまま盤面まで運んでね！'}
 function move(x,y){if(!drag)return;let cell=locate(x,y);if(!cell){preview=null;requestDraw();return}let r=cell.r-drag.oy,c=cell.c-drag.ox;preview={r,c,valid:fits(pieces[drag.i].shape,r,c)};requestDraw()}
 function finish(x,y){if(!drag)return;move(x,y);let d=drag,v=preview&&preview.valid?{...preview}:null;drag=null;preview=null;if(v)commit(d.i,v.r,v.c);else{requestDraw();renderPieces();$('message').textContent='緑色の場所で指を離してね！'}}
-function commit(i,r,c){let p=pieces[i];if(!p||!fits(p.shape,r,c))return;p.shape.forEach(([y,x])=>board[r+y][c+x]=p.color);score+=p.shape.length;pieces[i]=null;let rows=[],cols=[];for(let y=0;y<10;y++)if(board[y].every(Boolean))rows.push(y);for(let x=0;x<10;x++)if(board.every(row=>row[x]))cols.push(x);let clear=new Set();rows.forEach(y=>{for(let x=0;x<10;x++)clear.add(y*10+x)});cols.forEach(x=>{for(let y=0;y<10;y++)clear.add(y*10+x)});if(clear.size){combo++;const cleared=rows.length+cols.length;playFx(combo>=3?'bigcombo':combo>=2?'combo':'clear',cleared);const bonus=combo===1?0:combo===2?20:combo===3?50:100;const multiBonus=Math.max(0,cleared-1)*15;score+=clear.size*2+cleared*10+bonus+multiBonus;lines+=cleared;clear.forEach(n=>board[Math.floor(n/10)][n%10]=null);const words=combo>=4?'AWESOME!':combo===3?'AMAZING!':combo===2?'GREAT!':'GOOD!';$('combo').textContent=combo>=2?'🔥 '+combo+' COMBO!  '+words+'  +'+(bonus+multiBonus):'✨ '+words+'  '+cleared+'ライン消えたよ！';$('combo').classList.remove('burst');void $('combo').offsetWidth;$('combo').classList.add('burst');$('message').textContent=cleared>1?'🌟 '+cleared+'ライン同時消去！':'いいぞ！コンボ継続！'}else{combo=0;$('combo').textContent='';$('message').textContent='いいね！次のブロックを置こう！'}if(score>best){const firstRecord=!runBest;runBest=true;best=score;if(firstRecord)playFx('record');try{localStorage.setItem('blockKidsBest',best)}catch(e){}}if(pieces.every(x=>!x))pieces=makePieceSet();renderPieces();update();requestDraw();checkOver()}
+function commit(i,r,c){let p=pieces[i];if(!p||!fits(p.shape,r,c))return;p.shape.forEach(([y,x])=>board[r+y][c+x]=p.color);score+=p.shape.length;pieces[i]=null;let rows=[],cols=[];for(let y=0;y<N;y++)if(board[y].every(Boolean))rows.push(y);for(let x=0;x<N;x++)if(board.every(row=>row[x]))cols.push(x);let clear=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)clear.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)clear.add(y*N+x)});if(clear.size){combo++;const cleared=rows.length+cols.length;playFx(combo>=3?'bigcombo':combo>=2?'combo':'clear',cleared);const bonus=combo===1?0:combo===2?20:combo===3?50:100;const multiBonus=Math.max(0,cleared-1)*15;score+=clear.size*2+cleared*10+bonus+multiBonus;lines+=cleared;clear.forEach(n=>board[Math.floor(n/N)][n%N]=null);const words=combo>=4?'AWESOME!':combo===3?'AMAZING!':combo===2?'GREAT!':'GOOD!';$('combo').textContent=combo>=2?'🔥 '+combo+' COMBO!  '+words+'  +'+(bonus+multiBonus):'✨ '+words+'  '+cleared+'ライン消えたよ！';$('combo').classList.remove('burst');void $('combo').offsetWidth;$('combo').classList.add('burst');$('message').textContent=cleared>1?'🌟 '+cleared+'ライン同時消去！':'いいぞ！コンボ継続！'}else{combo=0;$('combo').textContent='';$('message').textContent='いいね！次のブロックを置こう！'}if(score>best){const firstRecord=!runBest;runBest=true;best=score;if(firstRecord)playFx('record');try{localStorage.setItem('blockKidsBest',best)}catch(e){}}if(pieces.every(x=>!x))pieces=makePieceSet();renderPieces();update();requestDraw();checkOver()}
 function checkOver(){
   if(gameOverAnimating||ended)return;
   let remain=pieces.filter(Boolean);
@@ -244,8 +244,8 @@ function checkOver(){
     },1750);
   }
 }
-function makeConfetti(){const el=$('confetti');el.innerHTML='';const palette=['#f97316','#38bdf8','#a78bfa','#34d399','#f472b6','#facc15'];for(let n=0;n<34;n++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.background=palette[n%palette.length];bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.transform='rotate('+(Math.random()*180)+'deg)';el.appendChild(bit)}}
-function startGame(){if(gameOverTimer){clearTimeout(gameOverTimer);gameOverTimer=null;}gameOverAnimating=false;board=Array.from({length:10},()=>Array(10).fill(null));score=0;lines=0;combo=0;runBest=false;pieces=makePieceSet();drag=null;preview=null;ended=false;$('combo').textContent='';$('over').classList.add('hidden');$('confetti').innerHTML='';renderPieces();update();requestDraw();$('message').textContent='下のブロックをつかんで盤面へ運ぼう！'}
+function makeConfetti(){const el=$('confetti');el.innerHTML='';const palette=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00'];for(let n=0;n<34;n++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.background=palette[n%palette.length];bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.transform='rotate('+(Math.random()*180)+'deg)';el.appendChild(bit)}}
+function startGame(){if(gameOverTimer){clearTimeout(gameOverTimer);gameOverTimer=null;}gameOverAnimating=false;board=Array.from({length:N},()=>Array(N).fill(null));score=0;lines=0;combo=0;runBest=false;pieces=makePieceSet();drag=null;preview=null;ended=false;$('combo').textContent='';$('over').classList.add('hidden');$('confetti').innerHTML='';renderPieces();update();requestDraw();$('message').textContent='下のブロックをつかんで盤面へ運ぼう！'}
 // Pointer Events: touch-action:none is applied to the game surface, not the whole page.
 $('pieces').addEventListener('pointerdown',e=>{let b=e.target.closest('.piece');if(!b||!pieces[+b.dataset.index]||ended)return;e.preventDefault();start(+b.dataset.index,e.clientX,e.clientY,b.getBoundingClientRect());try{b.setPointerCapture(e.pointerId)}catch(_){} });
 document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();move(e.clientX,e.clientY)},{passive:false});
