@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>BLOCK KIDS 2.5.1</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}body{padding:16px;overscroll-behavior:none}.app{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:13px}.head{display:flex;justify-content:space-between;align-items:center}.title{font-size:23px;font-weight:900}.sub,.hint{font-size:12px;color:#aab6c8}.pill{background:#26354e;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.scores{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel{background:#1b293d;border:1px solid #33445d;border-radius:15px;padding:12px}.score{text-align:center}.score small{display:block;color:#aab6c8;font-weight:700}.score strong{font-size:30px}.boardwrap{display:flex;flex-direction:column;gap:9px;position:relative}.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.board{width:100%;aspect-ratio:1;display:block;touch-action:none;border-radius:5px;background:#152237}.message{text-align:center;min-height:22px;font-size:13px;font-weight:700;color:#dce8f7}.pieces{display:flex;justify-content:space-around;align-items:center;gap:5px;min-height:105px}.piece{width:105px;height:105px;display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(5,16px);gap:3px;align-content:center;justify-content:center;padding:7px;border-radius:12px;border:2px solid transparent;background:#25364e;touch-action:none;user-select:none;-webkit-user-select:none}.piece.dragging{opacity:.35;border-color:#60a5fa}.piece.empty{opacity:.12}.mini{width:16px;height:16px;border-radius:3px;pointer-events:none}.sound-toggle{border:1px solid #52647e;background:#26354e;color:#eaf2ff;border-radius:20px;padding:8px 11px;font-size:12px;font-weight:800;white-space:nowrap}.sound-toggle.on{background:#245b61;border-color:#4fd1c5;color:#d7fffa}.actions{display:flex;gap:9px}.btn{border:0;border-radius:11px;padding:12px 15px;font-size:14px;font-weight:800;background:#3984ed;color:white;flex:1}.btn.alt{background:#26354e;border:1px solid #40516b;flex:0 0 auto}.hint{text-align:center;line-height:1.5}.hidden{display:none!important}.over{text-align:center;position:absolute;z-index:5;left:8px;right:8px;top:38px;bottom:42px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(13,24,42,.94);border:2px solid #64748b;box-shadow:0 12px 40px #0009;backdrop-filter:blur(7px)}.over strong{font-size:25px}.over .btn{margin-top:14px;width:100%;animation:pulse 1.25s ease-in-out infinite}.over.show{animation:popIn .55s cubic-bezier(.2,1.4,.4,1)}.over .trophy{font-size:52px;animation:bounce 1s ease-in-out infinite}.over .result-score{font-size:42px;font-weight:950;color:#facc15;margin:8px 0;text-shadow:0 3px 18px #facc1566}.over .record{color:#fbbf24;font-weight:900;font-size:16px;animation:glow .8s ease-in-out infinite alternate}.combo{font-size:14px;font-weight:900;color:#facc15;min-height:20px;text-align:center;letter-spacing:.5px}.combo.burst{animation:comboPop .55s cubic-bezier(.2,1.5,.4,1)}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-15px;width:8px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}.over .sub{font-size:14px;line-height:1.7}.gameover-title{display:block;font-size:clamp(30px,8vw,44px)!important;letter-spacing:3px;color:#fb7185;text-shadow:0 3px 0 #7f1d1d,0 0 22px #fb718577;animation:gameoverPulse 1.1s ease-in-out infinite alternate}.over-actions{display:flex;justify-content:center;gap:16px;margin:18px auto 4px}.over-choice{width:112px;min-height:82px;border:1px solid #52647e;border-radius:16px;background:#26354e;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer}.over-choice .choice-icon{font-size:34px;line-height:1}.over-choice.restart{background:linear-gradient(145deg,#2563eb,#1d4ed8);border-color:#60a5fa;box-shadow:0 5px 18px #2563eb55;animation:pulse 1.3s ease-in-out infinite}.over-choice.stop{background:#26354e}.over-choice:active{transform:scale(.94)}@keyframes gameoverPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.25)}}@keyframes popIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}@keyframes comboPop{0%{transform:scale(.5);opacity:0}65%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}@keyframes glow{from{text-shadow:0 0 2px #facc15}to{text-shadow:0 0 15px #facc15}}@keyframes fall{to{transform:translateY(260px) rotate(540deg);opacity:0}}
+
+/* 2.4.0 theme system */
+:root{color-scheme:dark;--page:#101827;--text:#f8fafc;--muted:#aab6c8;--panel:#1b293d;--panel-border:#33445d;--board-bg:#152237;--cell-empty:#34445b;--piece-bg:#25364e;--button:#3984ed;--button-alt:#26354e;--accent:#60a5fa;--option-border:#40516b}
+body{background:var(--page);color:var(--text);transition:background .2s,color .2s}
+.panel{background:var(--panel);border-color:var(--panel-border)}
+.sub,.hint,.score small{color:var(--muted)}
+.board{background:var(--board-bg)}
+.piece{background:var(--piece-bg)}
+.btn{background:var(--button)}.btn.alt,.sound-toggle{background:var(--button-alt);color:var(--text);border-color:var(--option-border)}
+.sound-toggle.on{background:#245b61;border-color:#4fd1c5;color:#d7fffa}
+.over{background:color-mix(in srgb,var(--page) 92%,transparent);border-color:var(--panel-border)}
+.over-choice{background:var(--button-alt);color:var(--text);border-color:var(--option-border)}
+.over-choice.restart{background:linear-gradient(145deg,var(--button),color-mix(in srgb,var(--button) 70%,#172033));border-color:var(--accent)}
+.theme-panel{padding:13px;gap:12px}.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.theme-option{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 5px 10px;border:2px solid var(--option-border);border-radius:12px;background:var(--button-alt);color:var(--text);font:inherit;cursor:pointer}.theme-option strong{font-size:10px;letter-spacing:.35px}.theme-option small{font-size:9px;color:var(--muted);white-space:nowrap}.theme-option[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 20%,transparent)}.theme-check{display:none;position:absolute;right:5px;top:4px;color:var(--accent);font-size:13px}.theme-option[aria-pressed="true"] .theme-check{display:block}.theme-swatch{width:100%;height:48px;border-radius:7px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:6px}.theme-swatch i{border-radius:4px}.standard-swatch{background:#e9edf1}.standard-swatch i:nth-child(1){background:#3978b9}.standard-swatch i:nth-child(2){background:#8aa8c4}.standard-swatch i:nth-child(3){background:#b5c0cb}.standard-swatch i:nth-child(4){background:#536d83}.kids-swatch{background:#fff0f6}.kids-swatch i:nth-child(1){background:#ff80ab}.kids-swatch i:nth-child(2){background:#80d8ff}.kids-swatch i:nth-child(3){background:#b39ddb}.kids-swatch i:nth-child(4){background:#a5d6a7}.dark-swatch{background:#080d18}.dark-swatch i:nth-child(1){background:#38bdf8}.dark-swatch i:nth-child(2){background:#a78bfa}.dark-swatch i:nth-child(3){background:#2dd4bf}.dark-swatch i:nth-child(4){background:#fbbf24}.theme-note{margin:0;text-align:center;font-size:10px;color:var(--muted)}.close-theme{border:0;border-radius:8px;background:var(--button-alt);color:var(--text);padding:5px 9px;font-size:13px}
+/* STANDARD: clean, light, minimal and neutral */
+body[data-theme="standard"]{--page:#f3f5f7;--text:#202833;--muted:#687482;--panel:#ffffff;--panel-border:#dce2e8;--board-bg:#e9edf1;--cell-empty:#d4dbe2;--piece-bg:#f0f3f6;--button:#3978b9;--button-alt:#edf1f5;--accent:#3978b9;--option-border:#cbd4dd;color-scheme:light}
+body[data-theme="standard"] .panel{box-shadow:0 2px 8px #1f29370a}
+body[data-theme="standard"] .board{border:1px solid #d6dde5}
+body[data-theme="standard"] .piece{border:1px solid #dce2e8;border-radius:8px}
+body[data-theme="standard"] .btn,body[data-theme="standard"] .welcome-confirm{border-radius:8px;box-shadow:none}
+body[data-theme="standard"] .sound-toggle{border-radius:8px}
+body[data-theme="standard"] .welcome-screen{background:#f3f5f7}
+body[data-theme="standard"] .welcome-card{box-shadow:0 10px 30px #24344712;border-radius:18px}
+body[data-theme="standard"] .welcome-art i{box-shadow:none;border-radius:5px}
+body[data-theme="standard"] .gameover-title{color:#c94b55;text-shadow:none}
+/* KIDS: playful pastel palette and friendly rounded surfaces */
+body[data-theme="kids"]{--page:#fff4f8;--text:#382b48;--muted:#76677f;--panel:#ffffff;--panel-border:#f2c9dc;--board-bg:#fff0f6;--cell-empty:#f3c7dc;--piece-bg:#ffe2ef;--button:#ec4899;--button-alt:#fce7f3;--accent:#db2777;--option-border:#efb7d0;color-scheme:light}
+body[data-theme="kids"] .panel{box-shadow:0 4px 14px #d9468b12;border-radius:19px}
+body[data-theme="kids"] .piece{border-radius:17px}
+body[data-theme="kids"] .btn,body[data-theme="kids"] .welcome-confirm{border-radius:16px}
+body[data-theme="kids"] .sound-toggle{border-radius:20px}
+body[data-theme="kids"] .welcome-screen{background:radial-gradient(circle at 50% 20%,#ffe0ee,#fff4f8 70%)}
+body[data-theme="kids"] .welcome-card{border-radius:28px;box-shadow:0 18px 45px #d9468b20}
+body[data-theme="kids"] .welcome-art i{border-radius:11px;box-shadow:inset 0 3px 0 #fff9,0 5px 12px #d9468b20}
+body[data-theme="kids"] .gameover-title{color:#e83e8c;text-shadow:0 2px 0 #a72b65,0 0 16px #f9a8d477}
+/* DARK: premium midnight palette, crisp contrast and restrained glow */
+body[data-theme="dark"]{--page:#080d18;--text:#e7f0ff;--muted:#91a2bd;--panel:#111b2c;--panel-border:#273750;--board-bg:#070d19;--cell-empty:#26364e;--piece-bg:#18263b;--button:#526de5;--button-alt:#1c2b42;--accent:#8b9cff;--option-border:#354967;color-scheme:dark}
+body[data-theme="dark"] .panel{box-shadow:0 8px 24px #0004}
+body[data-theme="dark"] .board{border:1px solid #314563;box-shadow:inset 0 0 24px #0005}
+body[data-theme="dark"] .piece{border-color:#2a3d59;box-shadow:inset 0 1px 0 #ffffff0a}
+body[data-theme="dark"] .btn,body[data-theme="dark"] .welcome-confirm{box-shadow:0 4px 16px #526de544}
+body[data-theme="dark"] .welcome-screen{background:radial-gradient(circle at 50% 20%,#1b2b4a,#080d18 72%)}
+body[data-theme="dark"] .welcome-card{border-color:#354967;box-shadow:0 24px 80px #0009}
+body[data-theme="dark"] .welcome-art i{box-shadow:inset 0 2px 0 #ffffff35,0 0 16px #526de555}
+body[data-theme="dark"] .gameover-title{color:#fb7185;text-shadow:0 0 20px #fb718566}
+
+/* 2.5.0 opening and first-run theme flow */
+.welcome-screen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--button) 34%,var(--page)),var(--page) 68%);}
+.welcome-card{width:min(100%,440px);padding:30px 22px 24px;border:1px solid var(--panel-border);border-radius:26px;background:var(--panel);box-shadow:0 24px 80px #0005;text-align:center;animation:welcomeIn .55s cubic-bezier(.2,1.2,.4,1)}
+.welcome-logo{font-size:clamp(35px,10vw,54px);font-weight:950;letter-spacing:-1.8px;line-height:1.15;text-shadow:0 5px 0 color-mix(in srgb,var(--button) 35%,transparent)}
+.welcome-tagline{margin:12px 0 25px;color:var(--muted);font-size:14px;font-weight:700}
+.welcome-art{display:flex;justify-content:center;gap:7px;margin:4px auto 26px;transform:rotate(-5deg)}
+.welcome-art i{display:block;width:clamp(25px,7vw,34px);aspect-ratio:1;border-radius:8px;background:var(--button);box-shadow:inset 0 3px 0 #fff5,0 5px 12px #0002}
+.welcome-art i:nth-child(2){background:#20c4ff;transform:translateY(-12px)}.welcome-art i:nth-child(3){background:#a855f7;transform:translateY(5px)}.welcome-art i:nth-child(4){background:#22c55e;transform:translateY(-7px)}.welcome-art i:nth-child(5){background:#f59e0b;transform:translateY(4px)}
+.welcome-start{width:100%;max-width:270px;padding:16px 22px;border:0;border-radius:15px;background:var(--button);color:white;font-size:20px;font-weight:950;letter-spacing:1.5px;box-shadow:0 7px 0 color-mix(in srgb,var(--button) 65%,#000),0 12px 25px #0002;cursor:pointer;animation:pulse 1.7s ease-in-out infinite}
+.welcome-start:active{transform:translateY(4px);box-shadow:0 3px 0 color-mix(in srgb,var(--button) 65%,#000)}
+.welcome-version{margin-top:22px;color:var(--muted);font-size:11px;letter-spacing:1px}
+.welcome-screen.theme-step{overflow-y:auto;align-items:flex-start;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.welcome-screen.theme-step .welcome-card{margin:auto;animation:welcomeIn .35s ease-out}
+.welcome-heading{margin:0 0 7px;font-size:25px;font-weight:950}.welcome-description{margin:0 0 18px;color:var(--muted);font-size:13px}
+.welcome-theme-options{margin-bottom:17px}
+.welcome-confirm{width:100%;padding:14px;border:0;border-radius:12px;background:var(--button);color:white;font-size:16px;font-weight:900;cursor:pointer}
+.welcome-back{margin-top:12px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:360px){.theme-options{gap:5px}.theme-option{padding-left:2px;padding-right:2px}.theme-option small{font-size:8px}}
+</style></head><body><main class="app" id="app">
+<div class="head"><div><div class="title">🧩 BLOCK KIDS</div><div class="sub">つかんで、運んで、離すだけ！</div></div><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><button class="sound-toggle" id="themeOpen" type="button" aria-expanded="false">🎨 テーマ</button><span class="pill">2.5.1</span></div>
+<div class="scores"><div class="panel score"><small>SCORE</small><strong id="score">0</strong></div><div class="panel score"><small>BEST SCORE</small><strong id="best">0</strong></div></div>
+<section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><canvas id="board" class="board" width="600" height="600"></canvas><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
+<section class="panel"><div class="bar"><span>ブロックを選ぼう</span><span class="sub">3つ使うと新しいセット</span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
+<div class="actions"><button class="btn" id="new">↻ 新しいゲーム</button><button class="btn alt" id="help">遊び方</button></div>
+<section class="panel theme-panel hidden" id="themePanel" aria-label="テーマ設定">
+  <div class="bar"><strong>🎨 テーマを選ぼう</strong><button class="close-theme" id="themeClose" type="button" aria-label="閉じる">✕</button></div>
+  <div class="theme-options" role="group" aria-label="ゲームテーマ">
+    <button class="theme-option" data-theme-choice="standard" type="button"><span class="theme-swatch standard-swatch"><i></i><i></i><i></i><i></i></span><strong>STANDARD</strong><small>シンプル・クリーン</small><span class="theme-check" aria-hidden="true">✓</span></button>
+    <button class="theme-option" data-theme-choice="kids" type="button"><span class="theme-swatch kids-swatch"><i></i><i></i><i></i><i></i></span><strong>KIDS</strong><small>ポップ・カラフル</small><span class="theme-check" aria-hidden="true">✓</span></button>
+    <button class="theme-option" data-theme-choice="dark" type="button"><span class="theme-swatch dark-swatch"><i></i><i></i><i></i><i></i></span><strong>DARK</strong><small>プレミアム・モダン</small><span class="theme-check" aria-hidden="true">✓</span></button>
+  </div>
+  <p class="theme-note">テーマはこの端末に保存され、次回も引き継がれます。</p>
+</section>
+<section class="panel hidden" id="helptext"><b>遊び方</b><ol><li>下のブロックを指で押さえる。</li><li>押さえたまま盤面へ運ぶ。</li><li>緑色の表示を確認する。</li><li>指を離すと配置される！</li><li>縦・横の8マスが揃うと消えるよ。</li></ol></section>
+
+</main>
+<div class="welcome-screen" id="welcome" role="dialog" aria-modal="true" aria-label="BLOCK KIDS オープニング">
+  <section class="welcome-card" id="welcomeOpening">
+    <div class="welcome-logo">🧩 BLOCK KIDS</div>
+    <p class="welcome-tagline">つかんで、運んで、楽しもう！</p>
+    <div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="welcome-start" id="welcomeStart" type="button">START</button>
+    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.1</div>
+  </section>
+  <section class="welcome-card hidden" id="welcomeTheme" aria-label="テーマ選択">
+    <h1 class="welcome-heading">🎨 テーマを選ぼう！</h1>
+    <p class="welcome-description">好きなデザインを選んでゲームを始めよう。</p>
+    <div class="theme-options welcome-theme-options" role="group" aria-label="ゲームテーマ">
+      <button class="theme-option" data-theme-choice="standard" type="button" aria-pressed="false"><span class="theme-swatch standard-swatch"><i></i><i></i><i></i><i></i></span><strong>STANDARD</strong><small>シンプル・クリーン</small><span class="theme-check" aria-hidden="true">✓</span></button>
+      <button class="theme-option" data-theme-choice="kids" type="button" aria-pressed="false"><span class="theme-swatch kids-swatch"><i></i><i></i><i></i><i></i></span><strong>KIDS</strong><small>ポップ・カラフル</small><span class="theme-check" aria-hidden="true">✓</span></button>
+      <button class="theme-option" data-theme-choice="dark" type="button" aria-pressed="false"><span class="theme-swatch dark-swatch"><i></i><i></i><i></i><i></i></span><strong>DARK</strong><small>プレミアム・モダン</small><span class="theme-check" aria-hidden="true">✓</span></button>
+    </div>
+    <button class="welcome-confirm" id="welcomeConfirm" type="button">このテーマで遊ぶ</button>
+    <button class="welcome-back" id="welcomeBack" type="button">← オープニングに戻る</button>
+  </section>
+</div>
+<script>
+// BLOCK KIDS 2.5.1 — theme visual refinement; game logic unchanged.
+(()=>{'use strict';
+const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
+const S=600,N=8,G=5,C=(S-G*(N-1))/N;
+let colors=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00','#ff4d6d'];
+const THEME_KEY='blockKidsThemeV1';
+const THEME_COLORS={standard:['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00','#ff4d6d'],kids:['#ff80ab','#4fc3f7','#b39ddb','#81c784','#ffb74d','#4dd0e1','#f06292'],dark:['#38bdf8','#a78bfa','#2dd4bf','#fbbf24','#f472b6','#818cf8','#34d399']};
+const THEME_LABELS={standard:'STANDARD',kids:'KIDS',dark:'DARK'};
+const shapes=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[0,2],[1,1]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,1],[2,2]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]]];
+let board,score,lines,pieces,drag=null,preview=null,ended=false,best=0,raf=0,combo=0,runBest=0;let gameOverAnimating=false,gameOverStart=0,gameOverTimer=null;
+let audioCtx=null,masterGain=null,musicGain=null,fxGain=null,musicOn=false,musicTimer=null;
+let musicStep=0;
+const tempo=128,beat=60/tempo;
+function initAudio(){
+  if(audioCtx)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audioCtx=new AC();
+  masterGain=audioCtx.createGain();masterGain.gain.value=.9;masterGain.connect(audioCtx.destination);
+  musicGain=audioCtx.createGain();musicGain.gain.value=.42;musicGain.connect(masterGain);
+  fxGain=audioCtx.createGain();fxGain.gain.value=.5;fxGain.connect(masterGain);
+}
+function tone(freq,start,duration,wave='sine',volume=.08,dest=musicGain){
+  if(!audioCtx||!dest)return;
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type=wave;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(dest);osc.start(start);osc.stop(start+duration+.04);
+}
+function playMusicLoop(){
+  if(!musicOn||!audioCtx)return;
+  // 16 bars at 128 BPM = exactly 30 seconds. The phrase resolves from Fmaj7 to Cmaj7.
+  const t=audioCtx.currentTime+.12,bar=beat*4;
+  const chords=[
+    [261.63,329.63,392.00,493.88], [196.00,246.94,293.66,392.00],
+    [220.00,261.63,329.63,440.00], [174.61,220.00,261.63,349.23]
+  ];
+  const bass=[130.81,98.00,110.00,87.31];
+  const melody=[523.25,659.25,783.99,659.25,587.33,659.25,783.99,880.00,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25];
+  for(let measure=0;measure<16;measure++){
+    const ci=measure%4,ch=chords[ci],at=t+measure*bar;
+    for(let beatNo=0;beatNo<4;beatNo++){
+      const hit=at+beatNo*beat;
+      ch.slice(0,3).forEach((f,j)=>tone(f,hit,.52,'triangle',j===0?.026:.019,musicGain));
+      if(beatNo===0||beatNo===2)tone(bass[ci],hit,.72,'sine',.052,musicGain);
+      const note=melody[(measure+beatNo*2)%melody.length];
+      if(beatNo!==3)tone(note,hit+beat*.5,beat*.42,'sine',.029,musicGain);
+    }
+  }
+  // Schedule the next phrase slightly before the current phrase ends to avoid a timer gap.
+  musicTimer=setTimeout(playMusicLoop,bar*16*1000-350);
+}
+async function setMusic(on){
+  initAudio();
+  if(!audioCtx){
+    $('sound').textContent='音声非対応';
+    $('sound').setAttribute('aria-pressed','false');
+    return;
+  }
+  if(musicTimer){clearTimeout(musicTimer);musicTimer=null;}
+  try{
+    // Resume directly from the button gesture; Safari may suspend Web Audio until this.
+    if(audioCtx.state!=='running')await audioCtx.resume();
+    musicOn=on;
+    musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    musicGain.gain.setTargetAtTime(on ? .42 : 0,audioCtx.currentTime,.18);
+    $('sound').textContent=on?'♫ BGM ON':'♫ BGM OFF';
+    $('sound').classList.toggle('on',on);
+    $('sound').setAttribute('aria-pressed',String(on));
+    if(on)playMusicLoop();
+  }catch(err){
+    musicOn=false;
+    $('sound').textContent='音声を再試行';
+    $('sound').classList.remove('on');
+    $('sound').setAttribute('aria-pressed','false');
+  }
+}
+function playFx(kind, cleared=1){
+  if(!musicOn)return;
+  initAudio();if(!audioCtx)return;
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const t=audioCtx.currentTime+.015;
+
+  // Sparkling, crystal-like tones: quick attacks, bright harmonics and a soft shimmer.
+  const sparkle=(freq,when,dur,level=.09)=>{
+    tone(freq,when,dur,'triangle',level,fxGain);
+    tone(freq*2.01,when+.012,dur*.62,'sine',level*.24,fxGain);
+  };
+  const littleRise=(notes,step,dur,level)=>{
+    notes.forEach((f,i)=>sparkle(f,t+i*step,dur,level));
+  };
+
+  if(kind==='clear'){
+    // A satisfying "pop + twinkle" rather than a plain click.
+    tone(196.00,t,.11,'sine',.11,fxGain);
+    littleRise([659.25,783.99,1046.50],.045,.24,.105);
+    sparkle(1567.98,t+.15,.32,.045);
+    if(cleared>=2){
+      // Extra little burst when two or more lines disappear together.
+      littleRise([880.00,1174.66,1396.91],.038,.28,.075);
+    }
+  }else if(kind==='combo'){
+    // Two-step combo: a brighter ascending crystal chime.
+    tone(246.94,t,.14,'sine',.10,fxGain);
+    littleRise([783.99,987.77,1174.66,1567.98],.052,.32,.105);
+    sparkle(1975.53,t+.24,.42,.05);
+  }else if(kind==='bigcombo'){
+    // High combo: wider sparkling arpeggio with a gentle celebratory bloom.
+    tone(261.63,t,.22,'sine',.12,fxGain);
+    littleRise([659.25,783.99,987.77,1174.66,1567.98],.045,.38,.12);
+    littleRise([1046.50,1318.51,1567.98],.07,.48,.075);
+    sparkle(2093.00,t+.38,.55,.055);
+  }else if(kind==='record'){
+    // Keep the existing best-score celebration, with a small crystalline top note.
+    [523.25,659.25,783.99,1046.5,1318.51].forEach((f,i)=>sparkle(f,t+i*.105,.58,.13));
+    sparkle(2093.00,t+.58,.72,.065);
+  }
+}
+
+function playGameOverCue(){
+  if(!musicOn)return;
+  initAudio();if(!audioCtx)return;
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const t=audioCtx.currentTime+.03;
+  // A short descending sparkle followed by a soft low landing: unmistakably end-of-game, not alarming.
+  const notes=[1046.50,880.00,698.46,523.25,392.00];
+  notes.forEach((f,i)=>{
+    tone(f,t+i*.16,.25,'triangle',.095,fxGain);
+    tone(f*.5,t+i*.16,.34,'sine',.035,fxGain);
+  });
+  tone(196.00,t+.86,.62,'sine',.11,fxGain);
+  tone(293.66,t+.9,.48,'triangle',.045,fxGain);
+}
+
+// Persistent records (versioned). Keep the legacy best-score key for migration.
+const STATS_KEY='blockKidsStatsV1';
+let stats={version:1,bestScore:0,bestCombo:0,totalPlays:0};
+function safeCount(value){const n=Number(value);return Number.isFinite(n)&&n>=0?Math.floor(n):0;}
+function loadStats(){
+  try{
+    const raw=localStorage.getItem(STATS_KEY);
+    if(raw){
+      const saved=JSON.parse(raw);
+      if(saved&&typeof saved==='object'){
+        stats={version:1,bestScore:safeCount(saved.bestScore),bestCombo:safeCount(saved.bestCombo),totalPlays:safeCount(saved.totalPlays)};
+      }
+    }
+    // Migrate the score saved by versions before the record system.
+    const legacyBest=safeCount(localStorage.getItem('blockKidsBest'));
+    stats.bestScore=Math.max(stats.bestScore,legacyBest);
+  }catch(e){
+    // Storage may be unavailable in some private/file browsing contexts.
+    stats={version:1,bestScore:0,bestCombo:0,totalPlays:0};
+  }
+  best=stats.bestScore;
+}
+function saveStats(){
+  try{
+    localStorage.setItem(STATS_KEY,JSON.stringify(stats));
+    // Keep compatibility with the existing best-score key.
+    localStorage.setItem('blockKidsBest',String(stats.bestScore));
+    return true;
+  }catch(e){return false;}
+}
+loadStats();
+$('best').textContent=best;
+
+function applyTheme(name,save=true){
+  const theme=Object.prototype.hasOwnProperty.call(THEME_COLORS,name)?name:'standard';
+  const previous=colors;colors=THEME_COLORS[theme].slice();
+  // Re-map occupied cells so changing themes updates the whole board immediately.
+  if(board){for(let r=0;r<N;r++)for(let c=0;c<N;c++){const old=board[r][c];if(old){const index=previous.indexOf(old);if(index>=0)board[r][c]=colors[index];}}}
+  document.body.dataset.theme=theme;
+  document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme)));
+  if(save){try{localStorage.setItem(THEME_KEY,theme)}catch(e){}}
+  requestDraw();
+}
+function initTheme(){let saved='standard';try{saved=localStorage.getItem(THEME_KEY)||'standard'}catch(e){}applyTheme(saved,false);}
+function toggleThemePanel(force){const panel=$('themePanel'),open=typeof force==='boolean'?force:panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);$('themeOpen').setAttribute('aria-expanded',String(open));}
+
+function rand(shape=null){return {shape:(shape||shapes[Math.floor(Math.random()*shapes.length)]).map(p=>p.slice()),color:colors[Math.floor(Math.random()*colors.length)]}}
+function fits(shape,r,c){return shape.every(([y,x])=>r+y>=0&&r+y<N&&c+x>=0&&c+x<N&&!board[r+y][c+x])}
+function canPlace(shape){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(shape,r,c))return true;return false}
+function setHasFullSequence(set){
+  // Search all piece orders and legal placements, including line clears.
+  const initial=board.map(row=>row.map(Boolean));
+  const memo=new Set();
+  function visit(cells,remaining){
+    if(!remaining.length)return true;
+    const key=cells.map(row=>row.map(v=>v?'1':'0').join('')).join('/')+'|'+remaining.join(',');
+    if(memo.has(key))return false;
+    for(let k=0;k<remaining.length;k++){
+      const index=remaining[k],shape=set[index].shape;
+      for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+        if(!shape.every(([y,x])=>r+y<N&&c+x<N&&!cells[r+y][c+x]))continue;
+        const next=cells.map(row=>row.slice());
+        shape.forEach(([y,x])=>next[r+y][c+x]=true);
+        const fullRows=[] , fullCols=[];
+        for(let y=0;y<N;y++)if(next[y].every(Boolean))fullRows.push(y);
+        for(let x=0;x<N;x++)if(next.every(row=>row[x]))fullCols.push(x);
+        fullRows.forEach(y=>{for(let x=0;x<N;x++)next[y][x]=false;});
+        fullCols.forEach(x=>{for(let y=0;y<N;y++)next[y][x]=false;});
+        const rest=remaining.filter(v=>v!==index);
+        if(visit(next,rest))return true;
+      }
+    }
+    memo.add(key);
+    return false;
+  }
+  return visit(initial,[0,1,2]);
+}
+function makePieceSet(){
+  // Only deal a set for which at least one complete placement order exists.
+  for(let attempt=0;attempt<160;attempt++){
+    const set=[rand(),rand(),rand()];
+    if(setHasFullSequence(set))return set;
+  }
+  // Safe fallback: three single-cell pieces are always placeable when 3 cells remain.
+  const fallback=[rand(shapes[0]),rand(shapes[0]),rand(shapes[0])];
+  return fallback;
+}
+function draw(){
+  raf=0;ctx.clearRect(0,0,S,S);
+  const now=performance.now();
+  for(let r=0;r<N;r++){
+    let progress=0;
+    if(gameOverAnimating){
+      const elapsed=now-gameOverStart-r*105;
+      progress=Math.max(0,Math.min(1,elapsed/260));
+    }
+    const shift=progress*(C+G)*.82;
+    for(let c=0;c<N;c++){
+      const x=c*(C+G),y=r*(C+G)-shift;
+      ctx.fillStyle=board[r][c]||getComputedStyle(document.body).getPropertyValue('--cell-empty').trim()||'#34445b';
+      ctx.globalAlpha=(board[r][c]?1:.52)*(1-progress*.22);
+      ctx.beginPath();ctx.roundRect(x,y,C,C,6);ctx.fill();ctx.globalAlpha=1;
+      if(board[r][c]){ctx.fillStyle='#ffffff38';ctx.fillRect(x+5,y+4-shift,C-10,3)}
+    }
+  }
+  if(preview&&drag&&!gameOverAnimating){
+    let p=pieces[drag.i];for(let [y,x] of p.shape){let px=(preview.c+x)*(C+G),py=(preview.r+y)*(C+G);ctx.globalAlpha=.58;ctx.fillStyle=preview.valid?'#22c55e':'#ef4444';ctx.beginPath();ctx.roundRect(px,py,C,C,6);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=preview.valid?'#15803d':'#b91c1c';ctx.lineWidth=3;ctx.stroke()}
+  }
+  if(gameOverAnimating&&now-gameOverStart<1550)requestDraw();
+}
+function requestDraw(){if(!raf)raf=requestAnimationFrame(draw)}
+function renderPieces(){let el=$('pieces');el.innerHTML='';pieces.forEach((p,i)=>{let b=document.createElement('div');b.className='piece'+(!p?' empty':'')+(drag&&drag.i===i?' dragging':'');b.dataset.index=i;for(let y=0;y<5;y++)for(let x=0;x<5;x++){let d=document.createElement('span');d.className='mini';if(p&&p.shape.some(([a,z])=>a===y&&z===x))d.style.background=p.color;else d.style.visibility='hidden';b.appendChild(d)}el.appendChild(b)})}
+function update(){ $('score').textContent=score;$('best').textContent=best;$('lines').textContent='消したライン：'+lines }
+function locate(x,y){let q=canvas.getBoundingClientRect(),px=(x-q.left)*S/q.width,py=(y-q.top)*S/q.height;if(px<0||py<0||px>=S||py>=S)return null;let c=Math.floor(px/(C+G)),r=Math.floor(py/(C+G));if(r>=N||c>=N||px-c*(C+G)>C||py-r*(C+G)>C)return null;return {r,c}}
+function start(i,x,y,rect){if(ended||drag||!pieces[i])return;let col=Math.floor((x-rect.left-7)/19),row=Math.floor((y-rect.top-7)/19),p=pieces[i];let off=p.shape.find(([a,b])=>a===row&&b===col);if(!off)off=p.shape.reduce((best,v)=>Math.hypot(v[0]-row,v[1]-col)<Math.hypot(best[0]-row,best[1]-col)?v:best);drag={i,oy:off[0],ox:off[1]};renderPieces();$('message').textContent='そのまま盤面まで運んでね！'}
+function move(x,y){if(!drag)return;let cell=locate(x,y);if(!cell){preview=null;requestDraw();return}let r=cell.r-drag.oy,c=cell.c-drag.ox;preview={r,c,valid:fits(pieces[drag.i].shape,r,c)};requestDraw()}
+function finish(x,y){if(!drag)return;move(x,y);let d=drag,v=preview&&preview.valid?{...preview}:null;drag=null;preview=null;if(v)commit(d.i,v.r,v.c);else{requestDraw();renderPieces();$('message').textContent='緑色の場所で指を離してね！'}}
+function commit(i,r,c){let p=pieces[i];if(!p||!fits(p.shape,r,c))return;p.shape.forEach(([y,x])=>board[r+y][c+x]=p.color);score+=p.shape.length*2;pieces[i]=null;let rows=[],cols=[];for(let y=0;y<N;y++)if(board[y].every(Boolean))rows.push(y);for(let x=0;x<N;x++)if(board.every(row=>row[x]))cols.push(x);let clear=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)clear.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)clear.add(y*N+x)});if(clear.size){combo++;if(combo>stats.bestCombo){stats.bestCombo=combo;saveStats();}const cleared=rows.length+cols.length;playFx(combo>=3?'bigcombo':combo>=2?'combo':'clear',cleared);const bonus=combo===1?0:combo===2?20:combo===3?50:100;const multiBonus=Math.max(0,cleared-1)*15;score+=clear.size*4+cleared*20+bonus*2+multiBonus*2;lines+=cleared;clear.forEach(n=>board[Math.floor(n/N)][n%N]=null);const boardCleared=board.every(row=>row.every(cell=>!cell));const allClearBonus=boardCleared?200:0;if(allClearBonus)score+=allClearBonus;const words=combo>=4?'AWESOME!':combo===3?'AMAZING!':combo===2?'GREAT!':'GOOD!';$('combo').textContent=boardCleared?'🏆 ALL CLEAR!  +'+allClearBonus+' BONUS':combo>=2?'🔥 '+combo+' COMBO!  '+words+'  +'+((bonus+multiBonus)*2):'✨ '+words+'  '+cleared+'ライン消えたよ！';$('combo').classList.remove('burst');void $('combo').offsetWidth;$('combo').classList.add('burst');$('message').textContent=boardCleared?'🏆 盤面クリア！ボーナス +'+allClearBonus+'点！':cleared>1?'🌟 '+cleared+'ライン同時消去！':'いいぞ！コンボ継続！'}else{combo=0;$('combo').textContent='';$('message').textContent='いいね！次のブロックを置こう！'}if(score>best){const firstRecord=!runBest;runBest=true;best=score;stats.bestScore=best;saveStats();if(firstRecord)playFx('record');}if(pieces.every(x=>!x))pieces=makePieceSet();renderPieces();update();requestDraw();checkOver()}
+function checkOver(){
+  if(gameOverAnimating||ended)return;
+  let remain=pieces.filter(Boolean);
+  if(remain.length&&remain.every(p=>!board.some((row,r)=>row.some((v,c)=>fits(p.shape,r,c))))){
+    ended=true;gameOverAnimating=true;gameOverStart=performance.now();
+    // A play is counted once when a game reaches GAME OVER.
+    stats.totalPlays++;saveStats();
+    $('finalscore').textContent=score.toLocaleString()+' 点';
+    $('final').textContent='消したライン：'+lines+'\n'+(runBest?'今回のベストスコア！':'最後までよく頑張ったね！');
+    $('record').classList.toggle('hidden',!runBest);
+    $('over').classList.add('hidden');
+    $('message').textContent='ブロックが動いているよ…';
+    playGameOverCue();
+    if(musicOn)setMusic(false);
+    requestDraw();
+    if(gameOverTimer)clearTimeout(gameOverTimer);
+    gameOverTimer=setTimeout(()=>{
+      gameOverAnimating=false;
+      requestDraw();
+      $('over').classList.remove('hidden');
+      $('over').classList.remove('show');
+      void $('over').offsetWidth;
+      $('over').classList.add('show');
+      makeConfetti();
+      $('message').textContent='GAME OVER！もう一度チャレンジする？';
+    },1750);
+  }
+}
+function makeConfetti(){const el=$('confetti');el.innerHTML='';const palette=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00'];for(let n=0;n<34;n++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.background=palette[n%palette.length];bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.transform='rotate('+(Math.random()*180)+'deg)';el.appendChild(bit)}}
+function startGame(){if(gameOverTimer){clearTimeout(gameOverTimer);gameOverTimer=null;}gameOverAnimating=false;board=Array.from({length:N},()=>Array(N).fill(null));score=0;lines=0;combo=0;runBest=false;pieces=makePieceSet();drag=null;preview=null;ended=false;$('combo').textContent='';$('over').classList.add('hidden');$('confetti').innerHTML='';renderPieces();update();requestDraw();$('message').textContent='下のブロックをつかんで盤面へ運ぼう！'}
+// Pointer Events: touch-action:none is applied to the game surface, not the whole page.
+$('pieces').addEventListener('pointerdown',e=>{let b=e.target.closest('.piece');if(!b||!pieces[+b.dataset.index]||ended)return;e.preventDefault();start(+b.dataset.index,e.clientX,e.clientY,b.getBoundingClientRect());try{b.setPointerCapture(e.pointerId)}catch(_){} });
+document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();move(e.clientX,e.clientY)},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag)return;e.preventDefault();finish(e.clientX,e.clientY)},{passive:false});
+document.addEventListener('pointercancel',()=>{if(drag){drag=null;preview=null;requestDraw();renderPieces();$('message').textContent='もう一度ブロックをつかんでね！'}});
+$('sound').addEventListener('click',()=>setMusic(!musicOn));$('themeOpen').addEventListener('click',()=>toggleThemePanel());$('themeClose').addEventListener('click',()=>toggleThemePanel(false));document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));$('new').addEventListener('click',startGame);$('again').addEventListener('click',startGame);$('stop').addEventListener('click',()=>{if(musicOn)setMusic(false);$('over').classList.add('hidden');$('message').textContent='おしまい！また遊びに来てね。';});$('help').addEventListener('click',()=>$('helptext').classList.toggle('hidden'));
+initTheme();startGame();
+// The saved theme is preselected on the opening flow. The board is initialized
+// behind the welcome screen, but play begins only after the theme is confirmed.
+$('welcomeStart').addEventListener('click',()=>{$('welcomeOpening').classList.add('hidden');$('welcomeTheme').classList.remove('hidden');$('welcome').classList.add('theme-step');});
+$('welcomeBack').addEventListener('click',()=>{$('welcomeTheme').classList.add('hidden');$('welcomeOpening').classList.remove('hidden');$('welcome').classList.remove('theme-step');});
+$('welcomeConfirm').addEventListener('click',()=>{$('welcome').classList.add('hidden');$('welcome').classList.remove('theme-step');startGame();});
+})();
+</script></body></html>
