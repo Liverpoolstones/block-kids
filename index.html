@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4oMUBZfJumjJpnCO4cTlYWit2P2E2RW3YaPDYvwf7I='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-9</title>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4oMUBZfJumjJpnCO4cTlYWit2P2E2RW3YaPDYvwf7I='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-10</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}body{padding:16px;overscroll-behavior:none}.app{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:13px}.head{display:flex;justify-content:space-between;align-items:center}.title{font-size:23px;font-weight:900}.sub,.hint{font-size:12px;color:#aab6c8}.pill{background:#26354e;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.scores{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel{background:#1b293d;border:1px solid #33445d;border-radius:15px;padding:12px}.score{text-align:center}.score small{display:block;color:#aab6c8;font-weight:700}.score strong{font-size:30px}.boardwrap{display:flex;flex-direction:column;gap:9px;position:relative}.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.board{width:100%;aspect-ratio:1;display:block;touch-action:none;border-radius:5px;background:#152237}.message{text-align:center;min-height:22px;font-size:13px;font-weight:700;color:#dce8f7}.pieces{display:flex;justify-content:space-around;align-items:center;gap:5px;min-height:105px}.piece{width:105px;height:105px;display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(5,16px);gap:3px;align-content:center;justify-content:center;padding:7px;border-radius:12px;border:2px solid transparent;background:#25364e;touch-action:none;user-select:none;-webkit-user-select:none}.piece.dragging{opacity:.18;border-color:#60a5fa}
 /* 2.5.2-4: floating block follows the pointer */
@@ -205,6 +205,26 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
 #hintCard strong{color:#ffe28a;letter-spacing:.08em}
 #hintCard p{line-height:1.8;font-size:17px;white-space:pre-line}
 #hintCard button{border:0;background:#6ce5cc;color:#102039;border-radius:14px;font-size:16px;font-weight:bold;padding:12px 24px}
+
+/* 2.5.2-10: phone header and square board with reserved caption space */
+.board-space{display:contents}
+@media(max-width:540px) and (orientation:portrait){
+  .game-head{display:grid;grid-template-columns:minmax(0,1fr) clamp(161px,44vw,200px);gap:6px;align-items:center}
+  .game-head .logo-button{font-size:clamp(14px,3.8vw,19px);white-space:normal;line-height:1.2;min-width:0;text-wrap:balance}
+  .game-head>.head-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .game-head>.head-controls>button{min-width:0;width:100%;min-height:30px;padding:5px 2px;font-size:clamp(10px,2.65vw,12px);white-space:nowrap}
+  .game-head #themeOpen{grid-column:1/-1}
+  .boardwrap{gap:4px;padding:7px}
+  .boardwrap>.message{color:var(--text);line-height:1.35;min-height:1.35em;display:grid;place-items:center;text-align:center}
+  .boardwrap>.combo{font-size:12px;line-height:1.25;min-height:15px;letter-spacing:0}
+  .boardwrap>.bar{align-items:center}
+  .board-space{display:grid;place-items:center;width:100%;min-height:0;flex:1 1 0;grid-template: minmax(0,1fr) / minmax(0,1fr)}
+  .board-space>.board{height:100%;width:auto;max-width:100%;min-height:0;min-width:0}
+  @supports (width:1cqh){
+    .board-space{container-type:size}
+    .board-space>.board{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+  }
+}
 </style></head><body>
 <div id="saveWarning" role="status" aria-live="polite"></div>
 <dialog id="hintCard" aria-labelledby="hintTitle" aria-describedby="hintBody">
@@ -219,7 +239,7 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
 </dialog><main class="app hidden" id="app">
 <div class="head game-head"><button class="logo-button" id="logoHome" type="button" aria-label="メニューに戻る">🧩 CWL BLOCK FREE</button><div class="head-controls"><button class="btn alt new-top" id="new" type="button">↻ NEW GAME</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><button class="sound-toggle" id="themeOpen" type="button" aria-expanded="false">🎨 レイアウト</button></div></div>
 <div class="scores"><div class="panel score"><small>SCORE</small><strong id="score">0</strong></div><div class="panel score"><small>BEST SCORE</small><strong id="best">0</strong></div></div>
-<section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><canvas id="board" class="board" width="600" height="600"></canvas><div id="clearCelebration" class="clear-celebration" aria-live="polite"></div><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
+<section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><div class="board-space"><canvas id="board" class="board" width="600" height="600"></canvas></div><div id="clearCelebration" class="clear-celebration" aria-live="polite"></div><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
 <section class="panel pieces-panel"><div class="bar"><span>ブロックを選ぼう</span><span id="hintSlot" class="head-controls"><button class="sound-toggle" id="hintOpen" type="button" aria-label="ヒントを見る" aria-haspopup="dialog">💡 HINT<span id="hintCount"></span></button></span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
 
 <section class="panel theme-panel hidden" id="themePanel" aria-label="レイアウト設定">
@@ -240,7 +260,7 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
     <p class="welcome-tagline">つかんで、運んで、楽しもう！</p>
     <div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="welcome-start" id="welcomeStart" type="button">START</button>
-    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-9</div>
+    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-10</div>
   </section>
   <section class="welcome-card hidden menu-card" id="welcomeTheme" aria-label="メニュー・レイアウト選択">
     <h1 class="welcome-heading">🎨 レイアウトを選ぼう！</h1>
