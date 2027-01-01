@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-8</title>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4oMUBZfJumjJpnCO4cTlYWit2P2E2RW3YaPDYvwf7I='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-9</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}body{padding:16px;overscroll-behavior:none}.app{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:13px}.head{display:flex;justify-content:space-between;align-items:center}.title{font-size:23px;font-weight:900}.sub,.hint{font-size:12px;color:#aab6c8}.pill{background:#26354e;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.scores{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel{background:#1b293d;border:1px solid #33445d;border-radius:15px;padding:12px}.score{text-align:center}.score small{display:block;color:#aab6c8;font-weight:700}.score strong{font-size:30px}.boardwrap{display:flex;flex-direction:column;gap:9px;position:relative}.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.board{width:100%;aspect-ratio:1;display:block;touch-action:none;border-radius:5px;background:#152237}.message{text-align:center;min-height:22px;font-size:13px;font-weight:700;color:#dce8f7}.pieces{display:flex;justify-content:space-around;align-items:center;gap:5px;min-height:105px}.piece{width:105px;height:105px;display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(5,16px);gap:3px;align-content:center;justify-content:center;padding:7px;border-radius:12px;border:2px solid transparent;background:#25364e;touch-action:none;user-select:none;-webkit-user-select:none}.piece.dragging{opacity:.18;border-color:#60a5fa}
 /* 2.5.2-4: floating block follows the pointer */
@@ -177,11 +177,50 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
 .guide-note{font-weight:750;color:var(--accent);}
 @media(min-width:460px){.block-guide-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
 
-</style></head><body><main class="app hidden" id="app">
+#restartPrompt{background:#18243f;color:white;border:1px solid #7285ac;border-radius:22px;text-align:center;padding:24px;max-width:88vw;box-shadow:0 16px 56px #0007}
+#restartPrompt::backdrop{background:#091226b8}
+#restartPrompt form{display:flex;gap:12px;justify-content:center}
+#restartPrompt button{min-height:44px;padding:8px 14px;border-radius:14px;font-weight:bold;border:0;color:#172033;background:#fff}
+#restartPrompt button:first-child{background:#6ce5cc}
+#saveWarning{position:fixed;z-index:9999;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#fff3d4;color:#532c00;border-radius:14px;text-align:center;font:bold 14px/1.6 sans-serif;pointer-events:none;box-shadow:0 4px 20px #0004}
+#saveWarning:not(:empty){padding:9px 16px}
+.pieces-panel>.bar{align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+#hintSlot{margin-left:auto}
+#hintOpen{cursor:pointer;touch-action:manipulation}
+#pieces{height:auto;min-height:clamp(76px,13dvh,100px)}
+@media(max-height:700px){#pieces{min-height:74px}}
+@media(orientation:landscape) and (max-height:600px){#pieces{min-height:90px}}
+#hintOpen.unread{background:#ffe28a;color:#392808;filter:none}
+#hintOpen.pulse{animation:hintPulse .6s ease-in-out 2}
+@keyframes hintPulse{50%{background:#fff9de;box-shadow:0 0 0 3px #fbbf2480,0 0 14px #ffca39}}
+@media(prefers-reduced-motion:reduce){#hintOpen.pulse{animation:none}}
+#hintCount:not(:empty){display:inline-block;min-width:17px;line-height:17px;margin-left:5px;border-radius:10px;background:#663c04;color:white}
+#hintBody{max-height:49vh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;margin:12px 0}
+#hintBody p{margin:0;padding:10px 0}
+#hintBody p+p{border-top:1px solid #ffffff35;color:#d7e4f7;font-size:15px}
+#hintBody small{display:block;color:#8de8da;font-size:12px;font-weight:bold}
+
+#hintCard{width:min(90vw,340px);padding:22px;border:1px solid #65779e;border-radius:22px;background:#18243f;color:#fff;text-align:center;box-shadow:0 14px 50px #0006}
+#hintCard::backdrop{background:#091226b8}
+#hintCard strong{color:#ffe28a;letter-spacing:.08em}
+#hintCard p{line-height:1.8;font-size:17px;white-space:pre-line}
+#hintCard button{border:0;background:#6ce5cc;color:#102039;border-radius:14px;font-size:16px;font-weight:bold;padding:12px 24px}
+</style></head><body>
+<div id="saveWarning" role="status" aria-live="polite"></div>
+<dialog id="hintCard" aria-labelledby="hintTitle" aria-describedby="hintBody">
+<strong id="hintTitle">💡 HINT</strong>
+<div id="hintBody" tabindex="0"></div>
+<form method="dialog"><button autofocus>ゲームにもどる</button></form>
+</dialog>
+<dialog id="restartPrompt" aria-labelledby="restartTitle" aria-describedby="restartText">
+<strong id="restartTitle">↻ NEW GAME？</strong>
+<p id="restartText">今のゲームを終了して、<br>新しく始めますか？</p>
+<form method="dialog"><button value="stay" autofocus>つづける</button><button value="restart">はじめから</button></form>
+</dialog><main class="app hidden" id="app">
 <div class="head game-head"><button class="logo-button" id="logoHome" type="button" aria-label="メニューに戻る">🧩 CWL BLOCK FREE</button><div class="head-controls"><button class="btn alt new-top" id="new" type="button">↻ NEW GAME</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><button class="sound-toggle" id="themeOpen" type="button" aria-expanded="false">🎨 レイアウト</button></div></div>
 <div class="scores"><div class="panel score"><small>SCORE</small><strong id="score">0</strong></div><div class="panel score"><small>BEST SCORE</small><strong id="best">0</strong></div></div>
 <section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><canvas id="board" class="board" width="600" height="600"></canvas><div id="clearCelebration" class="clear-celebration" aria-live="polite"></div><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
-<section class="panel pieces-panel"><div class="bar"><span>ブロックを選ぼう</span><span class="sub">3つ使うと新しいセット</span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
+<section class="panel pieces-panel"><div class="bar"><span>ブロックを選ぼう</span><span id="hintSlot" class="head-controls"><button class="sound-toggle" id="hintOpen" type="button" aria-label="ヒントを見る" aria-haspopup="dialog">💡 HINT<span id="hintCount"></span></button></span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
 
 <section class="panel theme-panel hidden" id="themePanel" aria-label="レイアウト設定">
   <div class="bar"><strong>🎨 レイアウトを選ぼう</strong><button class="close-theme" id="themeClose" type="button" aria-label="閉じる">✕</button></div>
@@ -201,7 +240,7 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
     <p class="welcome-tagline">つかんで、運んで、楽しもう！</p>
     <div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="welcome-start" id="welcomeStart" type="button">START</button>
-    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-8</div>
+    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-9</div>
   </section>
   <section class="welcome-card hidden menu-card" id="welcomeTheme" aria-label="メニュー・レイアウト選択">
     <h1 class="welcome-heading">🎨 レイアウトを選ぼう！</h1>
@@ -375,35 +414,99 @@ function playGameOverCue(){
 // Persistent records (versioned). Keep the legacy best-score key for migration.
 const STATS_KEY='blockKidsStatsV1';
 let stats={version:2,bestScore:0,bestCombo:0,totalPlays:0,bestAllClearStreak:0};
-function safeCount(value){const n=Number(value);return Number.isFinite(n)&&n>=0?Math.floor(n):0;}
+function safeCount(value){if(typeof value!=='number' && !(typeof value==='string' && /^\d+$/.test(value)))return 0;
+  const n=Number(value);return Number.isSafeInteger(n)&&n>=0?n:0;}
+let warningTimer=null,saveFailed=false;
+function storageResult(ok){
+  if(!ok&&!saveFailed){
+    const notice=$('saveWarning');
+    notice.textContent='⚠️ 記録を保存できませんでした。';
+    notice.appendChild(document.createElement('br'));
+    notice.appendChild(document.createTextNode('ゲームはそのまま続けられます。'));
+    clearTimeout(warningTimer);
+    warningTimer=setTimeout(()=>{notice.textContent='';},5000);
+  }
+  saveFailed=!ok;
+  return ok;
+}
+// Journal each change before waiting for the cross-tab lock.
+const journalPrefix=STATS_KEY+':pending:';
+const lockAPI=typeof navigator!=='undefined'&&navigator.locks;
+let localPlays=0,flushQueued=false;
+function maxima(target,source){
+  for(const key of ['bestScore','bestCombo','bestAllClearStreak'])
+    target[key]=Math.max(target[key],safeCount(source?.[key]));
+}
+function snapshot(){
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(STATS_KEY)||'{}')||{};}catch(e){}
+  const merged={version:2,bestScore:0,bestCombo:0,bestAllClearStreak:0,totalPlays:safeCount(saved.totalPlays)};
+  maxima(merged,saved);
+  try{merged.bestScore=Math.max(merged.bestScore,safeCount(localStorage.getItem('blockKidsBest')));}catch(e){}
+  const applied=new Set(Array.isArray(saved.applied)?saved.applied:[]);
+  const keys=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(key?.startsWith(journalPrefix))keys.push(key);
+  }
+  for(const key of new Set(keys)){
+    if(applied.has(key))continue;
+    let item;
+    try{item=JSON.parse(localStorage.getItem(key));}catch(e){continue;}
+    if(!item)continue;
+    maxima(merged,item);
+    merged.totalPlays+=safeCount(item.delta);
+  }
+  return {merged,keys};
+}
+function syncView(merged){
+  maxima(stats,merged);
+  stats.totalPlays=Math.max(stats.totalPlays,merged.totalPlays+localPlays);
+  best=stats.bestScore;
+  $('best').textContent=best;
+  refreshMenuStats();
+}
 function loadStats(){
   try{
-    const raw=localStorage.getItem(STATS_KEY);
-    if(raw){
-      const saved=JSON.parse(raw);
-      if(saved&&typeof saved==='object'){
-        stats={version:2,bestScore:safeCount(saved.bestScore),bestCombo:safeCount(saved.bestCombo),totalPlays:safeCount(saved.totalPlays),bestAllClearStreak:safeCount(saved.bestAllClearStreak)};
-      }
-    }
-    // Migrate the score saved by versions before the record system.
-    const legacyBest=safeCount(localStorage.getItem('blockKidsBest'));
-    stats.bestScore=Math.max(stats.bestScore,legacyBest);
-  }catch(e){
-    // Storage may be unavailable in some private/file browsing contexts.
-    stats={version:2,bestScore:0,bestCombo:0,totalPlays:0,bestAllClearStreak:0};
-  }
-  best=stats.bestScore;
+    const {merged,keys}=snapshot();
+    syncView(merged);
+    if(keys.length)queueFlush();
+  }catch(e){}
 }
-function saveStats(){
+function flush(){
+  flushQueued=false;
   try{
-    localStorage.setItem(STATS_KEY,JSON.stringify(stats));
-    // Keep compatibility with the existing best-score key.
-    localStorage.setItem('blockKidsBest',String(stats.bestScore));
-    return true;
-  }catch(e){return false;}
+    const {merged,keys}=snapshot();
+    if(keys.length){
+      // A crash between saving and cleanup must not count a game twice.
+      localStorage.setItem(STATS_KEY,JSON.stringify({...merged,applied:keys}));
+      for(const key of keys)localStorage.removeItem(key);
+      localStorage.setItem('blockKidsBest',String(merged.bestScore));
+    }
+    syncView(merged);
+    storageResult(true);
+  }catch(e){storageResult(false);}
 }
+function queueFlush(){
+  if(flushQueued)return;
+  if(!lockAPI){flush();return;}
+  flushQueued=true;
+  lockAPI.request(STATS_KEY,flush).catch(()=>{flushQueued=false;storageResult(false);});
+}
+function saveStats(finished=false){
+  if(finished)localPlays++;
+  try{
+    const id=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
+    localStorage.setItem(journalPrefix+id,JSON.stringify({...stats,delta:localPlays}));
+    localPlays=0;
+    queueFlush();
+  }catch(e){storageResult(false);}
+}
+window.addEventListener('storage',event=>{
+  if(event.key===STATS_KEY||event.key==='blockKidsBest')loadStats();
+});
+window.addEventListener('pageshow',loadStats);
 loadStats();
-$('best').textContent=best;
 
 function applyTheme(name,save=true){
   const theme=Object.prototype.hasOwnProperty.call(THEME_COLORS,name)?name:'standard';
@@ -449,7 +552,184 @@ function setHasFullSequence(set){
   }
   return visit(initial,[0,1,2]);
 }
+// RC5 trial: rate applies to non-empty refills, not to player successes.
+const ALL_CLEAR_SEARCH_RATE=0.40;
+const shapeLimit=Math.max(...shapes.map(s=>s.length));
+const anchored=Array.from({length:N*N},(_,i)=>shapes.flatMap(shape=>{
+  const first=Math.min(...shape.map(([y,x])=>y*N+x));
+  const r=Math.floor(i/N)-Math.floor(first/N),c=i%N-first%N;
+  if(r<0||c<0||shape.some(([y,x])=>r+y>=N||c+x>=N))return [];
+  return [{shape,r,c,ids:shape.map(([y,x])=>(r+y)*N+c+x)}];
+}));
+function findClearPlan(){
+  const rows=board.map(row=>row.reduce((mask,v,x)=>v?mask|(1<<x):mask,0));
+  const direct=tileClear(rows,3,4000);
+  if(direct)return direct;
+  // Try an intermediate clear. Limit work on crowded boards.
+  const seen=new Set(),next=[];
+  for(const choices of anchored)for(const p of choices){
+    const state=rows.slice();
+    let legal=true;
+    for(const id of p.ids){
+      const y=Math.floor(id/N),bit=1<<(id%N);
+      if(state[y]&bit){legal=false;break;}
+      state[y]|=bit;
+    }
+    if(!legal)continue;
+    const cols=state.reduce((a,b)=>a&b,255);
+    if(!cols&&!state.includes(255))continue;
+    const after=state.map(row=>row===255?0:row&~cols);
+    const key=after.join(',');
+    if(seen.has(key))continue;
+    seen.add(key);
+    if(!after.some(Boolean))return [p];
+    next.push({after,p,size:after.reduce((n,r)=>n+bitCounts[r],0)});
+  }
+  next.sort((a,b)=>a.size-b.size);
+  for(const {after,p} of next.slice(0,12)){
+    const tail=tileClear(after,2,800);
+    if(tail)return [p,...tail];
+  }
+  return null;
+}
+const bitCounts=Array.from({length:1<<N},(_,i)=>i.toString(2).replace(/0/g,'').length);
+function tileClear(rows,limit,budget){
+  // Cover occupied cells with rows and columns, then tile only their gaps.
+  const full=(1<<N)-1;
+  const active=rows.reduce((mask,v,y)=>v?mask|(1<<y):mask,0);
+  const counts=bitCounts;
+  const used=rows.reduce((n,row)=>n+counts[row],0);
+  const targets=[];
+  for(let rm=active; ;rm=(rm-1)&active){
+    let cm=0;
+    for(let y=0;y<N;y++)if(!(rm&(1<<y)))cm|=rows[y];
+    const gaps=counts[rm]*N+(N-counts[rm])*counts[cm]-used;
+    if(gaps>0&&gaps<=limit*shapeLimit)targets.push({rm,cm,gaps,rank:gaps+Math.random()*4});
+    if(!rm)break;
+  }
+  targets.sort((a,b)=>a.rank-b.rank);
+
+  const path=[];
+  function verify(order){
+    const state=rows.slice();
+    for(let i=0;i<order.length;i++){
+      for(const id of order[i].ids)state[Math.floor(id/N)]|=1<<(id%N);
+      const cols=state.reduce((a,b)=>a&b,full);
+      if(i+1<order.length)for(let y=0;y<N;y++)state[y]=state[y]===full?0:state[y]&~cols;
+      if(i+1===order.length)return state.every(row=>row===full||!(row&~cols));
+    }
+  }
+  const orders=[[],[[0]],[[0,1],[1,0]],[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]];
+  function tile(left,holes,slots){
+    if(!left){
+      for(const indices of orders[path.length]){
+        const plan=indices.map(i=>path[i]);
+        if(verify(plan))return plan;
+      }
+      return null;
+    }
+    if(!slots||left>slots*shapeLimit||left<slots)return null;
+    const choices=anchored[holes.indexOf(1)],offset=Math.floor(Math.random()*choices.length);
+    for(let k=0;k<choices.length;k++){
+      if(--budget<0)return null;
+      const p=choices[(offset+k)%choices.length];
+      if(p.ids.length>left-slots+1||!p.ids.every(id=>holes[id]))continue;
+      for(const id of p.ids)holes[id]=0;
+      path.push(p);
+      const found=tile(left-p.ids.length,holes,slots-1);
+      path.pop();
+      for(const id of p.ids)holes[id]=1;
+      if(found)return found;
+    }
+    return null;
+  }
+  for(const {rm,cm,gaps} of targets){
+    if(budget<=0)break;
+    const holes=new Uint8Array(N*N);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+      if(!(rows[y]&(1<<x))&&((rm&(1<<y))||(cm&(1<<x))))holes[y*N+x]=1;
+    }
+    for(let n=Math.min(limit,gaps);n>0;n--){
+      const plan=tile(gaps,holes,n);
+      if(plan)return plan;
+    }
+  }
+  return null;
+}
+// PLUS kickoff: see CWL_BLOCK_PLUS_START.md for age bands and HINT settings.
+let drySets=0,missedPlans=0,clearedInSet=false;
+let unreadTips=[],lastTip='';
+function paintHints(flash=false){
+  const button=$('hintOpen'),n=unreadTips.length;
+  button.classList.remove('pulse');
+  button.classList.toggle('unread',n>0);
+  $('hintCount').textContent=n?String(n):'';
+  button.setAttribute('aria-label',n?'ヒントを見る、未読'+n+'件':'ヒントを見る');
+  if(flash&&n){void button.offsetWidth;button.classList.add('pulse');}
+}
+function resetHints(){
+  drySets=missedPlans=0;
+  clearedInSet=false;
+  unreadTips=[];lastTip='';
+  paintHints();
+}
+function offerHint(){
+  if(drySets<5&&missedPlans<3)return;
+  const tip=thinkingTip();
+  if(tip===lastTip)return;
+  lastTip=tip;
+  const fresh=!unreadTips.includes(tip);
+  unreadTips=[tip,...unreadTips.filter(t=>t!==tip)];
+  paintHints(fresh);
+}
+function thinkingTip(){
+  let count=0,isolated=0,gaps=0;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const near=[board[r-1]?.[c],board[r+1]?.[c],board[r][c-1],board[r][c+1]].filter(Boolean).length;
+    if(board[r][c]){count++;if(!near)isolated++;}
+    else if(near>=3)gaps++;
+  }
+  if(count>=36)return 'あとすこしで そろうのは どのれつかな？\nまずは ひとつ けしてみよう！';
+  if(gaps)return 'ちいさな すきまを さがしてみよう。\nどんな かたちが はいるかな？';
+  if(isolated>=2)return 'はなれた ブロックが あるね。\nあいだを つなげられるかな？';
+  if(count<=12)return 'ブロックを ぎゅっと あつめてみよう。\nまとめて けせるかも！';
+  return 'たてと よこを みくらべてみよう。\nいっしょに けせる ところは あるかな？';
+}
+$('hintOpen').addEventListener('click',()=>{
+  if(ended||drag)return;
+  const card=$('hintCard'),body=$('hintBody');
+  const current=lastTip?thinkingTip():null;
+  const tips=current?[current,...unreadTips.filter(t=>t!==current)]:['あたらしい ヒントが あるときは、\nボタンが きいろに ひかるよ！'];
+  body.textContent='';
+  tips.forEach((tip,i)=>{
+    const row=document.createElement('p');
+    if(tips.length>1){
+      const title=document.createElement('small');
+      title.textContent=i?'まえのヒント':'いまのヒント';
+      row.appendChild(title);
+    }
+    row.appendChild(document.createTextNode(tip));
+    body.appendChild(row);
+  });
+  if(typeof card.showModal==='function'){card.showModal();body.scrollTop=0;}
+  else alert(tips.join('\n\n'));
+  unreadTips=[];paintHints();
+});
 function makePieceSet(){
+  if(board.some(row=>row.some(Boolean))&&Math.random()<ALL_CLEAR_SEARCH_RATE){
+    const plan=findClearPlan();
+    if(plan){
+      const set=plan.map(p=>rand(p.shape));
+      // After an early clear, up to two remaining pieces fit on an empty board.
+      while(set.length<3)set.push(rand());
+      for(let i=2;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [set[i],set[j]]=[set[j],set[i]];
+      }
+      if(setHasFullSequence(set)){missedPlans=0;return set;}
+    }
+    missedPlans++;
+  }
   // Only deal a set for which at least one complete placement order exists.
   for(let attempt=0;attempt<160;attempt++){
     const set=[rand(),rand(),rand()];
@@ -527,7 +807,8 @@ function finish(x,y){if(!drag)return;move(x,y);let d=drag,v=preview&&preview.val
 function showClearCelebration(title,detail=''){
   const el=$('clearCelebration');if(!el)return;
   if(celebrationTimer)clearTimeout(celebrationTimer);
-  el.innerHTML=title+(detail?'<small>'+detail+'</small>':'');
+  el.textContent=title;
+  if(detail){const small=document.createElement('small');small.textContent=detail;el.appendChild(small);}
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
   celebrationTimer=setTimeout(()=>el.classList.remove('show'),1200);
 }
@@ -548,13 +829,14 @@ function commit(i,r,c){
     const boardCleared=board.every(row=>row.every(cell=>!cell));
     let allClearBonus=0;
     if(boardCleared){
+      resetHints();clearedInSet=true;
       allClearStreak++;
       allClearBonus=500*allClearStreak;
       score+=allClearBonus;
       stats.bestAllClearStreak=Math.max(stats.bestAllClearStreak,allClearStreak);
       saveStats();
     }else{
-      // A placed move that does not finish with an empty board breaks the ALL CLEAR chain.
+      // Only a non-empty line clear breaks the ALL CLEAR chain.
       allClearStreak=0;
     }
     const words=combo>=4?'AWESOME!':combo===3?'AMAZING!':combo===2?'GREAT!':'GOOD!';
@@ -578,18 +860,24 @@ function commit(i,r,c){
     }
     $('combo').classList.remove('burst');void $('combo').offsetWidth;$('combo').classList.add('burst');
   }else{
-    combo=0;allClearStreak=0;$('combo').textContent='';$('message').textContent='いいね！次のブロックを置こう！';
+    combo=0;$('combo').textContent='';$('message').textContent='いいね！次のブロックを置こう！';
   }
   if(score>best){const firstRecord=!runBest;runBest=true;best=score;stats.bestScore=best;saveStats();if(firstRecord)playFx('record');}
-  if(pieces.every(x=>!x))pieces=makePieceSet();renderPieces();update();requestDraw();checkOver();
+  if(pieces.every(x=>!x)){
+    if(!clearedInSet)drySets++;
+    clearedInSet=false;
+    pieces=makePieceSet();
+    offerHint();
+  }
+  renderPieces();update();requestDraw();checkOver();
 }
 function checkOver(){
   if(gameOverAnimating||ended)return;
   let remain=pieces.filter(Boolean);
   if(remain.length&&remain.every(p=>!board.some((row,r)=>row.some((v,c)=>fits(p.shape,r,c))))){
-    ended=true;gameOverAnimating=true;gameOverStart=performance.now();
+    resetHints();ended=true;gameOverAnimating=true;gameOverStart=performance.now();
     // A play is counted once when a game reaches GAME OVER.
-    stats.totalPlays++;saveStats();
+    stats.totalPlays++;saveStats(true);
     $('finalscore').textContent=score.toLocaleString()+' 点';
     $('final').textContent='消したライン：'+lines+'\n'+(runBest?'今回のベストスコア！':'最後までよく頑張ったね！');
     $('record').classList.toggle('hidden',!runBest);
@@ -612,18 +900,36 @@ function checkOver(){
   }
 }
 function makeConfetti(){const el=$('confetti');el.innerHTML='';const palette=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00'];for(let n=0;n<34;n++){const bit=document.createElement('i');bit.style.left=(Math.random()*100)+'%';bit.style.background=palette[n%palette.length];bit.style.animationDelay=(Math.random()*.8)+'s';bit.style.transform='rotate('+(Math.random()*180)+'deg)';el.appendChild(bit)}}
-function startGame(){if(gameOverTimer){clearTimeout(gameOverTimer);gameOverTimer=null;}gameOverAnimating=false;board=Array.from({length:N},()=>Array(N).fill(null));score=0;lines=0;combo=0;allClearStreak=0;runBest=false;pieces=makePieceSet();drag=null;preview=null;ended=false;$('combo').textContent='';$('clearCelebration').classList.remove('show');$('clearCelebration').textContent='';$('over').classList.add('hidden');$('confetti').innerHTML='';renderPieces();update();requestDraw();$('message').textContent='下のブロックをつかんで盤面へ運ぼう！'}
+function startGame(){toggleThemePanel(false);resetHints();saveFailed=false;removeDragGhost();if(gameOverTimer){clearTimeout(gameOverTimer);gameOverTimer=null;}gameOverAnimating=false;board=Array.from({length:N},()=>Array(N).fill(null));score=0;lines=0;combo=0;allClearStreak=0;runBest=false;pieces=makePieceSet();drag=null;preview=null;ended=false;$('combo').textContent='';$('clearCelebration').classList.remove('show');$('clearCelebration').textContent='';$('over').classList.add('hidden');$('confetti').innerHTML='';renderPieces();update();requestDraw();$('message').textContent='下のブロックをつかんで盤面へ運ぼう！'}
 // Pointer Events: touch-action:none is applied to the game surface, not the whole page.
-$('pieces').addEventListener('pointerdown',e=>{let b=e.target.closest('.piece');if(!b||!pieces[+b.dataset.index]||ended)return;e.preventDefault();start(+b.dataset.index,e.clientX,e.clientY,b.getBoundingClientRect());try{b.setPointerCapture(e.pointerId)}catch(_){} });
-document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();move(e.clientX,e.clientY)},{passive:false});
-document.addEventListener('pointerup',e=>{if(!drag)return;e.preventDefault();finish(e.clientX,e.clientY)},{passive:false});
-document.addEventListener('pointercancel',()=>{if(drag){drag=null;preview=null;requestDraw();renderPieces();$('message').textContent='もう一度ブロックをつかんでね！'}});
-$('sound').addEventListener('click',()=>setMusic(!musicOn));$('themeOpen').addEventListener('click',()=>toggleThemePanel());$('themeClose').addEventListener('click',()=>toggleThemePanel(false));document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));$('new').addEventListener('click',startGame);$('again').addEventListener('click',startGame);$('stop').addEventListener('click',()=>{if(musicOn)setMusic(false);$('over').classList.add('hidden');$('message').textContent='おしまい！また遊びに来てね。'});
+$('pieces').addEventListener('pointerdown',e=>{let b=e.target.closest('.piece');if(drag||!b||!pieces[+b.dataset.index]||ended)return;e.preventDefault();start(+b.dataset.index,e.clientX,e.clientY,b.getBoundingClientRect());if(!drag)return;drag.pointerId=e.pointerId;try{$('pieces').setPointerCapture(e.pointerId)}catch(_){} });
+document.addEventListener('pointermove',e=>{if(!drag||drag.pointerId!==e.pointerId)return;e.preventDefault();move(e.clientX,e.clientY)},{passive:false});
+document.addEventListener('pointerup',e=>{if(!drag||drag.pointerId!==e.pointerId)return;e.preventDefault();finish(e.clientX,e.clientY)},{passive:false});
+function cancelDrag(){if(drag){drag=null;preview=null;removeDragGhost();requestDraw();renderPieces();$('message').textContent='もう一度ブロックをつかんでね！'}}
+document.addEventListener('pointercancel',e=>{if(drag&&drag.pointerId===e.pointerId)cancelDrag();});
+window.addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelDrag();});
+$('sound').addEventListener('click',()=>setMusic(!musicOn));$('themeOpen').addEventListener('click',()=>toggleThemePanel());$('themeClose').addEventListener('click',()=>toggleThemePanel(false));document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));$('new').addEventListener('click',()=>{
+  if(ended||score===0){startGame();return;}
+  cancelDrag();
+  const prompt=$('restartPrompt');
+  if(typeof prompt.showModal!=='function'){
+    if(confirm('今のゲームを終了して、新しく始めますか？'))startGame();
+    return;
+  }
+  prompt.returnValue='stay';
+  prompt.showModal();
+});
+$('restartPrompt').addEventListener('close',()=>{
+  if($('restartPrompt').returnValue==='restart')startGame();
+});
+$('again').addEventListener('click',startGame);$('stop').addEventListener('click',()=>{if(musicOn)setMusic(false);$('over').classList.add('hidden');toggleThemePanel(false);showMenu();});
 initTheme();startGame();
 // The saved theme is preselected on the opening flow. The board is initialized
 // behind the welcome screen, but play begins only after the theme is confirmed.
 function refreshMenuStats(){ $('menuBest').textContent=stats.bestScore.toLocaleString();$('menuCombo').textContent=stats.bestCombo.toLocaleString();$('menuPlays').textContent=stats.totalPlays.toLocaleString();$('menuAllClear').textContent=stats.bestAllClearStreak.toLocaleString(); }
 function showMenu(){
+  toggleThemePanel(false);
   if(drag){drag=null;preview=null;removeDragGhost();renderPieces();requestDraw();}
   $('app').classList.add('hidden');$('welcome').classList.remove('hidden');$('welcome').classList.add('theme-step');
   $('welcomeOpening').classList.add('hidden');$('welcomeTheme').classList.remove('hidden');
