@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H4oMUBZfJumjJpnCO4cTlYWit2P2E2RW3YaPDYvwf7I='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-10</title>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kBv5wu/lIF9MsDlMB0QntHx7fBs9GgYugySvQnrCoYU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172033"><title>CWL BLOCK FREE 2.5.2-18</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101827;color:#f8fafc}body{padding:16px;overscroll-behavior:none}.app{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:13px}.head{display:flex;justify-content:space-between;align-items:center}.title{font-size:23px;font-weight:900}.sub,.hint{font-size:12px;color:#aab6c8}.pill{background:#26354e;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.scores{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel{background:#1b293d;border:1px solid #33445d;border-radius:15px;padding:12px}.score{text-align:center}.score small{display:block;color:#aab6c8;font-weight:700}.score strong{font-size:30px}.boardwrap{display:flex;flex-direction:column;gap:9px;position:relative}.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700}.board{width:100%;aspect-ratio:1;display:block;touch-action:none;border-radius:5px;background:#152237}.message{text-align:center;min-height:22px;font-size:13px;font-weight:700;color:#dce8f7}.pieces{display:flex;justify-content:space-around;align-items:center;gap:5px;min-height:105px}.piece{width:105px;height:105px;display:grid;grid-template-columns:repeat(5,16px);grid-template-rows:repeat(5,16px);gap:3px;align-content:center;justify-content:center;padding:7px;border-radius:12px;border:2px solid transparent;background:#25364e;touch-action:none;user-select:none;-webkit-user-select:none}.piece.dragging{opacity:.18;border-color:#60a5fa}
 /* 2.5.2-4: floating block follows the pointer */
@@ -225,6 +225,41 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
     .board-space>.board{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
   }
 }
+/* PHASE 1-A approved presentation changes. */
+.score strong{font-variant-numeric:tabular-nums}
+.welcome-confirm-en{display:block;margin-top:4px;font-size:11px;font-weight:750;line-height:1.25;letter-spacing:.045em}
+.pieces-panel>.bar{justify-content:flex-end}
+/* PHASE 1-C: tutorial is confined to the menu, never the live game board. */
+.tutorial-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.tutorial-caption span{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:800;margin-left:auto}
+.tutorial-caption button{min-height:32px;border:1px solid var(--option-border);border-radius:8px;padding:4px 8px;background:var(--panel);color:var(--text);font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+.tutorial-title{margin:7px 0 4px;font-size:17px;line-height:1.35}
+.tutorial-text{min-height:3.3em;line-height:1.55;margin:5px 0 10px!important}
+.tutorial-stage{background:var(--panel);border:1px solid var(--option-border);border-radius:12px;padding:7px;overflow:hidden}
+.tutorial-canvas{display:block;width:100%;height:auto;max-width:328px;margin:0 auto}
+.tutorial-status{min-height:1.6em;font-size:12px;font-weight:850;margin:3px 0 0!important;text-align:center}
+.tutorial-nav{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;margin-top:10px}
+.tutorial-nav button,.tutorial-close{min-width:0;min-height:44px;border:1px solid var(--option-border);border-radius:10px;background:var(--panel);color:var(--text);font-size:12px;font-weight:800;padding:7px 4px;cursor:pointer}
+.tutorial-nav button:disabled{opacity:.45;cursor:default}
+.tutorial-nav #tutorialNext:not(:disabled){background:var(--button);color:#fff;border-color:var(--button)}
+.tutorial-rules{margin-top:12px;border-top:1px solid var(--option-border);padding-top:10px}
+.tutorial-rules summary{font-weight:800;cursor:pointer;min-height:36px;display:flex;align-items:center}
+.tutorial-rules summary::before{content:"▸";margin-right:7px}
+.tutorial-rules[open] summary::before{content:"▾"}
+.menu-tool.parent-tool{grid-column:1/-1;padding:9px 7px;font-size:12px}
+.parent-guide h3{font-size:14px;margin:13px 0 5px}
+.parent-guide ul{padding-left:20px;margin:6px 0;line-height:1.65}
+.parent-guide li+li{margin-top:5px}
+/* Readings are confined to the explanation above the tutorial board. */
+.tutorial-title,.tutorial-text{line-height:1.95}
+.tutorial-title ruby,.tutorial-text ruby{ruby-position:over}
+.tutorial-title rt,.tutorial-text rt{font-size:max(10px,.62em);font-weight:650;line-height:1.1;color:var(--text)}
+.tutorial-complete{width:100%;margin-top:10px;min-height:48px;background:#2563a0;color:#fff;border:1px solid #2563a0;font-size:14px;font-weight:850}
+body[data-theme="kids"] .tutorial-complete{background:#b91d64;border-color:#b91d64}
+body[data-theme="dark"] .tutorial-complete{background:#514cc4;border-color:#7776eb}
+.tutorial-complete:active{filter:brightness(.9)}
+.tutorial-complete:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:360px){.tutorial-nav button{font-size:11px;padding:7px 2px}.tutorial-title{font-size:16px}.tutorial-stage{padding:4px}}
 </style></head><body>
 <div id="saveWarning" role="status" aria-live="polite"></div>
 <dialog id="hintCard" aria-labelledby="hintTitle" aria-describedby="hintBody">
@@ -240,7 +275,7 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
 <div class="head game-head"><button class="logo-button" id="logoHome" type="button" aria-label="メニューに戻る">🧩 CWL BLOCK FREE</button><div class="head-controls"><button class="btn alt new-top" id="new" type="button">↻ NEW GAME</button><button class="sound-toggle" id="sound" type="button" aria-pressed="false">♫ BGM OFF</button><button class="sound-toggle" id="themeOpen" type="button" aria-expanded="false">🎨 レイアウト</button></div></div>
 <div class="scores"><div class="panel score"><small>SCORE</small><strong id="score">0</strong></div><div class="panel score"><small>BEST SCORE</small><strong id="best">0</strong></div></div>
 <section class="panel boardwrap"><div class="bar"><span>ゲームボード</span><span id="lines" class="sub">消したライン：0</span></div><div class="board-space"><canvas id="board" class="board" width="600" height="600"></canvas></div><div id="clearCelebration" class="clear-celebration" aria-live="polite"></div><section class="panel over hidden" id="over"><div class="confetti" id="confetti"></div><div class="trophy">🏆</div><strong class="gameover-title">GAME OVER</strong><div id="record" class="record hidden">🎉 ハイスコア更新！ 🎉</div><div class="result-score" id="finalscore">0</div><div id="final" class="sub"></div><div class="over-actions"><button class="over-choice restart" id="again" type="button" aria-label="もう一度あそぶ"><span class="choice-icon">↻</span><span>RESTART</span></button><button class="over-choice stop" id="stop" type="button" aria-label="ゲームを終了する"><span class="choice-icon">■</span><span>STOP</span></button></div></section><div id="combo" class="combo" aria-live="polite"></div><div id="message" class="message" aria-live="polite">下のブロックをつかんで盤面へ運ぼう！</div></section>
-<section class="panel pieces-panel"><div class="bar"><span>ブロックを選ぼう</span><span id="hintSlot" class="head-controls"><button class="sound-toggle" id="hintOpen" type="button" aria-label="ヒントを見る" aria-haspopup="dialog">💡 HINT<span id="hintCount"></span></button></span></div><div id="pieces" class="pieces"></div><div class="hint">☝️ ブロックを押さえたまま盤面へ移動。緑色で表示されたら指を離そう！</div></section>
+<section class="panel pieces-panel"><div class="bar"><span id="hintSlot" class="head-controls"><button class="sound-toggle" id="hintOpen" type="button" aria-label="ヒントを見る" aria-haspopup="dialog">💡 HINT<span id="hintCount"></span></button></span></div><div id="pieces" class="pieces"></div></section>
 
 <section class="panel theme-panel hidden" id="themePanel" aria-label="レイアウト設定">
   <div class="bar"><strong>🎨 レイアウトを選ぼう</strong><button class="close-theme" id="themeClose" type="button" aria-label="閉じる">✕</button></div>
@@ -260,7 +295,7 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
     <p class="welcome-tagline">つかんで、運んで、楽しもう！</p>
     <div class="welcome-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="welcome-start" id="welcomeStart" type="button">START</button>
-    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-10</div>
+    <div class="welcome-version">PUZZLE TIME · VERSION 2.5.2-18</div>
   </section>
   <section class="welcome-card hidden menu-card" id="welcomeTheme" aria-label="メニュー・レイアウト選択">
     <h1 class="welcome-heading">🎨 レイアウトを選ぼう！</h1>
@@ -275,10 +310,41 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
       <button class="menu-tool" id="menuBlockGuide" type="button" aria-pressed="false">🧩 BLOCK GUIDE<br><small>ブロックを知ろう</small></button>
       <button class="menu-tool" id="menuThinkingGuide" type="button" aria-pressed="false">💡 THINKING GUIDE<br><small>考え方を学ぼう</small></button>
       <button class="menu-tool" id="menuStats" type="button" aria-pressed="false">🏆 GAME RECORD<br><small>記録を確認しよう</small></button>
+      <button class="menu-tool parent-tool" id="menuParents" type="button" aria-pressed="false">保護者・教育関係者の方へ <small lang="en">｜ FOR PARENTS &amp; TEACHERS</small></button>
     </div>
-    <section class="menu-detail hidden" id="menuHelpPanel"><b>📖 TUTORIAL｜遊び方</b>
+    <section class="menu-detail hidden" id="menuHelpPanel" aria-label="TUTORIAL 遊び方">
+      <div class="tutorial-caption"><b>📖 TUTORIAL｜遊び方</b><span id="tutorialProgress">1 / 8</span><button id="tutorialClose" type="button">閉じる</button></div>
+      <div aria-live="polite" aria-atomic="true"><h2 class="tutorial-title" id="tutorialTitle">ブロックを選ぼう</h2><p class="tutorial-text" id="tutorialText"></p></div>
+      <div class="tutorial-stage">
+        <canvas class="tutorial-canvas" id="tutorialCanvas" width="360" height="352" role="img" aria-label="遊び方の実演"></canvas>
+        <p class="tutorial-status" id="tutorialStatus"></p>
+      </div>
+      <div class="tutorial-nav">
+        <button id="tutorialPrev" type="button">← もどる</button>
+        <button id="tutorialReplay" type="button">↻ もう一度</button>
+        <button id="tutorialNext" type="button">つぎへ →</button>
+      </div>
+      <button class="tutorial-close tutorial-complete hidden" type="button" id="tutorialDone">✓ チュートリアルを終了</button>
+      <details class="tutorial-rules"><summary>文字でルールを読む</summary>
       <ol><li>下に表示された3つのブロックから、使いたいものを選ぼう。</li><li>ブロックを押さえたまま、ゲームボードの置きたい場所まで動かそう。</li><li>置く場所が緑色で表示されたら、指を離して配置しよう。</li><li>縦または横の8マスがすべて埋まると、そのラインが消えて得点になるよ。</li><li>3つのブロックをすべて使うと、新しい3つのブロックが登場するよ。</li></ol>
       <p><b>コンボ：</b>ラインを続けて消すとコンボボーナス！</p><p><b>ALL CLEAR：</b>盤面のブロックをすべて消すと特別ボーナス！</p><p><b>GAME OVER：</b>残ったブロックを置ける場所がなくなるとゲーム終了。次のプレイで新記録を目指そう。</p>
+      </details>
+    </section>
+    <section class="menu-detail hidden parent-guide" id="menuParentsPanel" aria-label="保護者・教育関係者向け情報">
+      <b>保護者・教育関係者の方へ</b>
+      <p>CWL BLOCKは、遊びを通して自分で考え、試し、次の一手を工夫する機会を提供することを目指したパズルゲームです。</p>
+      <h3>プレイ中に使う考え方</h3>
+      <ul>
+        <li><b>空間認識：</b>ブロックの形と空いているマスを見比べる。</li>
+        <li><b>先読み：</b>置いた後の空き方や、消えるラインを想像する。</li>
+        <li><b>計画性：</b>3つのブロックの配置や順番を考える。</li>
+        <li><b>問題解決：</b>置き方を試し、結果を振り返って別の方法を考える。</li>
+      </ul>
+      <h3>一緒に考えてみる</h3>
+      <p>「次のブロックはどこに置けそう？」「順番を変えたらどうなる？」と声をかけてみてください。スコアだけでなく、考えた過程や工夫を大切にしてください。</p>
+      <p>本ゲームはこれらの考え方を使う機会を提供するものであり、特定の学習効果や能力向上を保証するものではありません。</p>
+      <h3>記録とプライバシー</h3>
+      <p>このHTML版では、名前やアカウントの入力を求めません。プレイ記録とレイアウト設定は、ご利用のブラウザのローカルストレージに保存されます。端末やブラウザを変えたり、保存データを消したりすると、記録を引き継げない場合があります。</p>
     </section>
     <section class="menu-detail hidden" id="menuBlockGuidePanel"><b>🧩 BLOCK GUIDE｜ブロック図鑑</b><p>ゲームに登場するブロックの形を見てみよう。形を覚えると、置ける場所を見つけやすくなるよ。</p><div id="blockGuideGrid" class="block-guide-grid"></div></section>
     <section class="menu-detail hidden" id="menuThinkingGuidePanel"><b>💡 THINKING GUIDE｜考え方のヒント</b>
@@ -290,12 +356,12 @@ body[data-theme="kids"] .over-choice.stop span:last-child{
       <p class="guide-note">正解はひとつとは限らないよ。いろいろな置き方を試して、自分なりの作戦を見つけよう！</p>
     </section>
     <section class="menu-detail hidden" id="menuStatsPanel"><b>🏆 ゲーム記録</b><div class="record-grid"><div><small>BEST SCORE</small><strong id="menuBest">0</strong></div><div><small>BEST COMBO</small><strong id="menuCombo">0</strong></div><div><small>TOTAL PLAYS</small><strong id="menuPlays">0</strong></div><div><small>BEST ALL CLEAR</small><strong id="menuAllClear">0</strong></div></div></section>
-    <button class="welcome-confirm" id="welcomeConfirm" type="button">このレイアウトで遊ぶ</button>
+    <button class="welcome-confirm" id="welcomeConfirm" type="button">このレイアウトで遊ぶ<span class="welcome-confirm-en" lang="en">PLAY WITH THIS LAYOUT</span></button>
     <button class="welcome-back" id="welcomeBack" type="button">← オープニングに戻る</button>
   </section>
 </div>
 <script>
-// CWL BLOCK FREE 2.5.1 — theme visual refinement; game logic unchanged.
+// CWL BLOCK FREE 2.5.2-18 — PHASE 1-C: isolated visual tutorial and educational information.
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
 const S=600,N=8,G=5,C=(S-G*(N-1))/N;
@@ -303,6 +369,25 @@ let colors=['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00','#ff4d6d
 const THEME_KEY='blockKidsThemeV1';
 const THEME_COLORS={standard:['#ff7a00','#20c4ff','#a855f7','#22e68a','#ff4fa3','#ffdf00','#ff4d6d'],kids:['#ff80ab','#4fc3f7','#b39ddb','#81c784','#ffb74d','#4dd0e1','#f06292'],dark:['#38bdf8','#a78bfa','#2dd4bf','#fbbf24','#f472b6','#818cf8','#34d399']};
 const THEME_LABELS={standard:'STANDARD',kids:'CUTE',dark:'DARK'};
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+let displayedScore=0,scoreFrame=0;
+// Tutorial state is separate from game state and storage.
+let tutorialStep=0,tutorialFrame=0,tutorialActive=false,tutorialTime=0;
+function presentScore(duration=0){
+  if(scoreFrame){cancelAnimationFrame(scoreFrame);scoreFrame=0;}
+  const target=score;
+  if(!duration||motionPreference.matches||target<=displayedScore){
+    displayedScore=target;$('score').textContent=String(target);return;
+  }
+  const from=displayedScore,start=performance.now();
+  function tick(now){
+    const p=Math.max(0,Math.min(1,(now-start)/duration));
+    displayedScore=p===1?target:Math.min(target,Math.round(from+(target-from)*(1-Math.pow(1-p,2))));
+    $('score').textContent=String(displayedScore);
+    scoreFrame=p<1?requestAnimationFrame(tick):0;
+  }
+  scoreFrame=requestAnimationFrame(tick);
+}
 const shapes=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[0,2],[1,1]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,1],[2,2]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],[[0,0],[1,0]],[[0,1],[1,1],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,0]],[[0,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,0],[2,0]],[[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[1,1],[1,2]],[[0,1],[1,0],[1,1],[2,1]],[[0,0],[1,0],[1,1],[2,0]],[[0,1],[1,0],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,2],[1,1],[2,0]],[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[1,1]],[[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[0,2],[0,3],[1,0]],[[0,0],[0,1],[1,1],[2,1],[3,1]],[[0,3],[1,0],[1,1],[1,2],[1,3]],[[0,0],[1,1]],[[0,1],[1,0]]];
 let board,score,lines,pieces,drag=null,preview=null,ended=false,best=0,raf=0,combo=0,runBest=0,allClearStreak=0,celebrationTimer=null;let gameOverAnimating=false,gameOverStart=0,gameOverTimer=null;
 let audioCtx=null,masterGain=null,musicGain=null,fxGain=null,musicOn=false,musicTimer=null;
@@ -537,6 +622,7 @@ function applyTheme(name,save=true){
   document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme)));
   if(save){try{localStorage.setItem(THEME_KEY,theme)}catch(e){}}
   requestDraw();
+  if(tutorialActive)paintTutorial(tutorialTime);
 }
 function initTheme(){let saved='standard';try{saved=localStorage.getItem(THEME_KEY)||'standard'}catch(e){}applyTheme(saved,false);}
 function toggleThemePanel(force){const panel=$('themePanel'),open=typeof force==='boolean'?force:panel.classList.contains('hidden');panel.classList.toggle('hidden',!open);$('themeOpen').setAttribute('aria-expanded',String(open));}
@@ -677,8 +763,129 @@ function tileClear(rows,limit,budget){
   return null;
 }
 // PLUS kickoff: see CWL_BLOCK_PLUS_START.md for age bands and HINT settings.
+// PHASE 1-B: keep the existing board-based notification signals, then thin
+// the opportunities deterministically. First notification on the 2nd signal;
+// each subsequent notification on every 3rd signal. No random draws are added.
+// A signal means a change of the original five HINT conditions on an eligible refill.
+const HINT_FIRST_SIGNAL=2,HINT_SIGNAL_INTERVAL=3,HINT_RECENT_LIMIT=8;
 let drySets=0,missedPlans=0,clearedInSet=false;
-let unreadTips=[],lastTip='';
+let unreadTips=[],lastTip='',lastTipGroup='',lastHintSignal='',hintSignals=0,nextHintSignal=HINT_FIRST_SIGNAL;
+let hintGroupRotation=0,hintGroupPositions={},recentHintTexts=[];
+
+// All messages are prompts rather than solutions. Context-only groups have
+// explicit predicates so a board-specific statement is never presented as current
+// unless its prerequisite is true on the actual board.
+const HINT_GROUPS=[
+  {id:'crowded',when:c=>c.count>=36,messages:[
+    'あいている マスを ひとつずつ みてみよう。\nどこから ひろく できるかな？',
+    'いまは 盤面が こみあっているね。\nまずは ひとつの れつに ちゅうもくしよう。',
+    'ちいさな ブロックから ためすと\nおける ばしょが ふえるかな？',
+    'たくさん おくより、あきを つくることを\nさきに かんがえてみよう。',
+    'いま おける ばしょと、つぎに おけそうな\nばしょを みくらべよう。'
+  ]},
+  {id:'gaps',when:c=>c.gaps>0,messages:[
+    'まわりが かこまれた あきマスが あるよ。\nどこに あるかな？',
+    'ちいさな すきまを さがしてみよう。\nどんな かたちが はいるかな？',
+    'すきまの マスの かずを かぞえて\nブロックの かたちと くらべよう。',
+    'ちいさな あきを むだにしない おきかたを\nかんがえてみよう。',
+    'これいじょう こまかい すきまを\nふやさない おきかたは あるかな？'
+  ]},
+  {id:'isolated',when:c=>c.isolated>=2,messages:[
+    'はなれた ブロックが あるね。\nあいだを つなげられるかな？',
+    'ぽつんと はなれた マスを みつけよう。\nどの れつにつながるかな？',
+    'はなれた ブロックの まわりを\nたてと よこから みてみよう。',
+    'はなれた ブロックを れつの いちぶに\nできる おきかたは あるかな？',
+    'ブロックを まとめる おきかたと\nはなして おく おきかたを くらべよう。'
+  ]},
+  {id:'open',when:c=>c.count<=12,messages:[
+    'ひろい ばしょを のこしながら\nブロックを まとめてみよう。',
+    'あきが おおいうちに\nどの れつを ねらうか きめてみよう。',
+    'おおきな かたちが はいる ばしょを\nいまのうちに のこしておこう。',
+    'はじめに おく ばしょを かえると\nそのあと どうなるかな？',
+    '盤面の はしを つかうと\nまんなかの あきは どうなるかな？'
+  ]},
+  {id:'line',when:c=>c.nearLine,messages:[
+    'あと 1〜2マスで そろう れつが あるよ。\nどの れつかな？',
+    'そろいそうな れつの あきマスを かぞえて\nいまの ブロックと くらべよう。',
+    'たてと よこ、どっちが はやく\nそろいそうかな？',
+    'いちどに たてと よこを そろえる\nおきかたが あるか さがしてみよう。',
+    'れつを けしたあと、どんな かたちの\nあきが できるか そうぞうしよう。'
+  ]},
+  {id:'limited',when:c=>c.limitedLarge,messages:[
+    'おける ばしょが すくない おおきな\nブロックが あるよ。どれかな？',
+    'おおきな ブロックを さきに おくと\nほかも おきやすくなるかな？',
+    'おおきな かたちが はいる ばしょを\nふさがないように かんがえよう。',
+    'おおきな ブロックの むきと かたちを\nよく みて、あきと くらべてみよう。',
+    'いちばん おきにくい ブロックから\nためすと どうなるかな？'
+  ]},
+  {id:'order',when:c=>c.remaining>=2,messages:[
+    'おく じゅんばんを かえたら\nつぎの ブロックも おきやすくなるかな？',
+    'どれを さきに おくと\nほかの ばしょを のこせるかな？',
+    'いまの ブロックを おいた あとを\nあたまの なかで そうぞうしてみよう。',
+    'いま けす おきかたと\nつぎに けす おきかたを くらべよう。',
+    'つぎの ブロックの かたちも みてから\nさいしょの いってを きめよう。'
+  ]},
+  {id:'general',when:()=>true,messages:[
+    '盤面の はんたいがわにも\nちゅうもくしてみよう。',
+    'せいかいは ひとつとは かぎらないよ。\nほかの おきかたも さがしてみよう。',
+    'すぐに おかずに、どこが あくか\nすこし かんがえてみよう。',
+    'ブロックの かたちと あきマスの かたちを\nよく みくらべよう。',
+    'まえとは ちがう さくせんを\nためしてみよう。'
+  ]}
+];
+function hintContext(detail=false){
+  let count=0,isolated=0,gaps=0;
+  const rowCounts=Array(N).fill(0),colCounts=Array(N).fill(0);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const near=[board[r-1]?.[c],board[r+1]?.[c],board[r][c-1],board[r][c+1]].filter(Boolean).length;
+    if(board[r][c]){count++;rowCounts[r]++;colCounts[c]++;if(!near)isolated++;}
+    else if(near>=3)gaps++;
+  }
+  const remaining=(pieces||[]).filter(Boolean);
+  const nearLine=[...rowCounts,...colCounts].some(n=>n>=N-2&&n<N);
+  // Stop after four legal placements; precise search is only needed on a notification/open.
+  let limitedLarge=false;
+  if(detail){
+    for(const piece of remaining){
+      if(piece.shape.length<4)continue;
+      let places=0;
+      search:for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+        if(fits(piece.shape,r,c)&&++places>=4)break search;
+      }
+      if(places>0&&places<=3){limitedLarge=true;break;}
+    }
+  }
+  return {count,isolated,gaps,remaining:remaining.length,nearLine,limitedLarge};
+}
+function legacyHintSignal(c){
+  if(c.count>=36)return 'crowded';
+  if(c.gaps)return 'gaps';
+  if(c.isolated>=2)return 'isolated';
+  if(c.count<=12)return 'open';
+  return 'general';
+}
+function chooseHint(c){
+  const eligible=HINT_GROUPS.filter(group=>group.when(c));
+  const preferred=c.limitedLarge?'limited':c.nearLine?'line':legacyHintSignal(c);
+  const sorted=[...eligible.filter(g=>g.id===preferred),...eligible.filter(g=>g.id!==preferred)];
+  const offset=hintGroupRotation++%sorted.length;
+  const groups=sorted.slice(offset).concat(sorted.slice(0,offset));
+  const candidates=groups.flatMap(group=>{
+    const index=hintGroupPositions[group.id]||0;
+    return group.messages.map((_,n)=>{
+      const position=(index+n)%group.messages.length;
+      return {group:group.id,position,text:group.messages[position]};
+    });
+  });
+  const chosen=candidates.find(t=>!recentHintTexts.includes(t.text)&&!unreadTips.includes(t.text))
+    ||candidates.find(t=>t.text!==lastTip&&!unreadTips.includes(t.text))
+    ||candidates.find(t=>t.text!==lastTip)||candidates[0];
+  const group=HINT_GROUPS.find(g=>g.id===chosen.group);
+  hintGroupPositions[chosen.group]=(chosen.position+1)%group.messages.length;
+  recentHintTexts=[chosen.text,...recentHintTexts.filter(t=>t!==chosen.text)].slice(0,HINT_RECENT_LIMIT);
+  return chosen;
+}
+function setCurrentHint(chosen){lastTip=chosen.text;lastTipGroup=chosen.group;return lastTip;}
 function paintHints(flash=false){
   const button=$('hintOpen'),n=unreadTips.length;
   button.classList.remove('pulse');
@@ -690,30 +897,29 @@ function paintHints(flash=false){
 function resetHints(){
   drySets=missedPlans=0;
   clearedInSet=false;
-  unreadTips=[];lastTip='';
+  unreadTips=[];lastTip='';lastTipGroup='';lastHintSignal='';
+  hintSignals=0;nextHintSignal=HINT_FIRST_SIGNAL;hintGroupRotation=0;hintGroupPositions={};recentHintTexts=[];
   paintHints();
 }
 function offerHint(){
   if(drySets<5&&missedPlans<3)return;
-  const tip=thinkingTip();
-  if(tip===lastTip)return;
-  lastTip=tip;
+  const signal=legacyHintSignal(hintContext());
+  if(signal===lastHintSignal)return;
+  lastHintSignal=signal;
+  if(++hintSignals<nextHintSignal)return;
+  nextHintSignal=hintSignals+HINT_SIGNAL_INTERVAL;
+  const tip=setCurrentHint(chooseHint(hintContext(true)));
   const fresh=!unreadTips.includes(tip);
   unreadTips=[tip,...unreadTips.filter(t=>t!==tip)];
   paintHints(fresh);
 }
 function thinkingTip(){
-  let count=0,isolated=0,gaps=0;
-  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-    const near=[board[r-1]?.[c],board[r+1]?.[c],board[r][c-1],board[r][c+1]].filter(Boolean).length;
-    if(board[r][c]){count++;if(!near)isolated++;}
-    else if(near>=3)gaps++;
-  }
-  if(count>=36)return 'あとすこしで そろうのは どのれつかな？\nまずは ひとつ けしてみよう！';
-  if(gaps)return 'ちいさな すきまを さがしてみよう。\nどんな かたちが はいるかな？';
-  if(isolated>=2)return 'はなれた ブロックが あるね。\nあいだを つなげられるかな？';
-  if(count<=12)return 'ブロックを ぎゅっと あつめてみよう。\nまとめて けせるかも！';
-  return 'たてと よこを みくらべてみよう。\nいっしょに けせる ところは あるかな？';
+  const context=hintContext(true),group=HINT_GROUPS.find(g=>g.id===lastTipGroup);
+  // Keep a current notification stable while its condition still applies.
+  // When the board has changed, show a new valid tip and keep unread old tips
+  // labelled as previous ones in the existing HINT dialog.
+  if(lastTip&&group&&group.when(context))return lastTip;
+  return setCurrentHint(chooseHint(context));
 }
 $('hintOpen').addEventListener('click',()=>{
   if(ended||drag)return;
@@ -817,7 +1023,7 @@ function draw(){
 }
 function requestDraw(){if(!raf)raf=requestAnimationFrame(draw)}
 function renderPieces(){let el=$('pieces');el.innerHTML='';pieces.forEach((p,i)=>{let b=document.createElement('div');b.className='piece'+(!p?' empty':'')+(drag&&drag.i===i?' dragging':'');b.dataset.index=i;for(let y=0;y<5;y++)for(let x=0;x<5;x++){let d=document.createElement('span');d.className='mini';if(p&&p.shape.some(([a,z])=>a===y&&z===x))d.style.background=p.color;else d.style.visibility='hidden';b.appendChild(d)}el.appendChild(b)})}
-function update(){ $('score').textContent=score;$('best').textContent=best;$('lines').textContent='消したライン：'+lines }
+function update(duration=0){presentScore(duration);$('best').textContent=best;$('lines').textContent='消したライン：'+lines}
 function locate(x,y){let q=canvas.getBoundingClientRect(),px=(x-q.left)*S/q.width,py=(y-q.top)*S/q.height;if(px<0||py<0||px>=S||py>=S)return null;let c=Math.floor(px/(C+G)),r=Math.floor(py/(C+G));if(r>=N||c>=N||px-c*(C+G)>C||py-r*(C+G)>C)return null;return {r,c}}
 function removeDragGhost(){const ghost=$('dragGhost');if(ghost)ghost.remove();}
 function updateDragGhost(x,y){if(!drag)return;const p=pieces[drag.i];if(!p)return;let ghost=$('dragGhost');if(!ghost){ghost=document.createElement('div');ghost.id='dragGhost';ghost.className='drag-ghost';for(let yy=0;yy<5;yy++)for(let xx=0;xx<5;xx++){const cell=document.createElement('span');const match=p.shape.find(([a,b])=>a===yy&&b===xx);if(match)cell.style.background=p.color;else cell.className='blank';ghost.appendChild(cell)}document.body.appendChild(ghost)}const boardRect=canvas.getBoundingClientRect();const scale=boardRect.width/S;const size=C*scale;const gap=G*scale;ghost.style.setProperty('--ghost-cell',size+'px');ghost.style.setProperty('--ghost-gap',gap+'px');const step=size+gap;ghost.style.left=(x-(drag.ox*step+size/2))+'px';ghost.style.top=(y-(drag.oy*step+size/2))+'px';}
@@ -834,6 +1040,7 @@ function showClearCelebration(title,detail=''){
 }
 function commit(i,r,c){
   let p=pieces[i];if(!p||!fits(p.shape,r,c))return;
+  let scoreAnimationDuration=200;
   p.shape.forEach(([y,x])=>board[r+y][c+x]=p.color);score+=p.shape.length*2;pieces[i]=null;
   let rows=[],cols=[];for(let y=0;y<N;y++)if(board[y].every(Boolean))rows.push(y);for(let x=0;x<N;x++)if(board.every(row=>row[x]))cols.push(x);
   let clear=new Set();rows.forEach(y=>{for(let x=0;x<N;x++)clear.add(y*N+x)});cols.forEach(x=>{for(let y=0;y<N;y++)clear.add(y*N+x)});
@@ -847,6 +1054,7 @@ function commit(i,r,c){
     score+=clear.size*4+cleared*20+comboBonus*2+multiBonus*2;
     lines+=cleared;clear.forEach(n=>board[Math.floor(n/N)][n%N]=null);
     const boardCleared=board.every(row=>row.every(cell=>!cell));
+    scoreAnimationDuration=boardCleared?950:combo>=2?650:400;
     let allClearBonus=0;
     if(boardCleared){
       resetHints();clearedInSet=true;
@@ -889,7 +1097,7 @@ function commit(i,r,c){
     pieces=makePieceSet();
     offerHint();
   }
-  renderPieces();update();requestDraw();checkOver();
+  renderPieces();update(scoreAnimationDuration);requestDraw();checkOver();
 }
 function checkOver(){
   if(gameOverAnimating||ended)return;
@@ -944,11 +1152,153 @@ $('restartPrompt').addEventListener('close',()=>{
   if($('restartPrompt').returnValue==='restart')startGame();
 });
 $('again').addEventListener('click',startGame);$('stop').addEventListener('click',()=>{if(musicOn)setMusic(false);$('over').classList.add('hidden');toggleThemePanel(false);showMenu();});
+// Tutorial illustrations use fixed examples of actual shapes on independent 8×8 boards.
+// One annotated copy supports three reading modes without duplicating the lesson content.
+const TUTORIAL=[
+ {title:'ブロックを[選|えら]ぼう',text:'[下|した]の3つから、[置|お]きたいブロックを[選|えら]ぼう。どれから[使|つか]ってもいいよ。',duration:1200},
+ {title:'[押|お]さえたまま[運|はこ]ぼう',text:'[指|ゆび]でブロックを[押|お]さえたまま[運|はこ]ぼう。[置|お]ける[場所|ばしょ]が[緑色|みどりいろ]になったら、[指|ゆび]を[離|はな]して[配置|はいち]しよう。',duration:2350},
+ {title:'ラインを[消|け]そう',text:'[横|よこ]か[縦|たて]の8マスがすべて[埋|う]まると、そのラインが[消|き]えるよ。あと[何|なん]マスで[消|け]せるかな？',duration:2600},
+ {title:'3つ[使|つか]うと[次|つぎ]のブロック',text:'3つ[全部|ぜんぶ]を[使|つか]い[切|き]ると、[新|あたら]しい3つが[出|で]てくるよ。どの[順番|じゅんばん]なら[全部|ぜんぶ][置|お]けそう？',duration:2650},
+ {title:'コンボに[挑戦|ちょうせん]！',text:'[続|つづ]けてラインを[消|け]すとコンボ！ [次|つぎ]のブロックでもラインを[消|け]せるか[考|かんが]えてみよう。',duration:4400},
+ {title:'[ALL CLEAR|オールクリア]を[目指|めざ]そう',text:'[盤面|ばんめん]のブロックを[全部|ぜんぶ][消|け]すと[ALL CLEAR|オールクリア]！ [特別|とくべつ]ボーナスがもらえるよ。',duration:2700},
+ {title:'[次|つぎ]の[一手|いって]を[考|かんが]えよう',text:'[大|おお]きなブロックが[入|はい]る[広|ひろ]いスペースを[見|み]つけよう。[小|ちい]さなブロックを[置|お]く[場所|ばしょ]も[考|かんが]えてね。',duration:1800},
+ {title:'ゲームが[終|お]わったら',text:'[残|のこ]りのどのブロックも[置|お]けないと[GAME OVER|ゲームオーバー]。[次|つぎ]は[別|べつ]の[置|お]き[方|かた]を[試|ため]してみよう！',duration:1800}
+];
+// Until the planned age-profile feature is available, use ruby for all players.
+// The future age setting can call setTutorialReadingMode('kana' | 'ruby' | 'plain').
+// No age is collected or inferred by the current FREE version.
+let tutorialReadingMode='ruby';
+function tutorialPlainCopy(source,mode='plain'){
+  return source.replace(/\[([^|\]]+)\|([^\]]+)\]/g,(_,base,reading)=>mode==='kana'?reading:base);
+}
+function renderTutorialReading(el,source,mode){
+  if(mode!=='ruby'){el.textContent=tutorialPlainCopy(source,mode);return;}
+  el.textContent='';
+  const tokens=/\[([^|\]]+)\|([^\]]+)\]/g;
+  let previous=0;
+  for(const token of source.matchAll(tokens)){
+    if(token.index>previous)el.appendChild(document.createTextNode(source.slice(previous,token.index)));
+    const ruby=document.createElement('ruby'),rt=document.createElement('rt');
+    ruby.appendChild(document.createTextNode(token[1]));
+    rt.textContent=token[2];ruby.appendChild(rt);el.appendChild(ruby);
+    previous=token.index+token[0].length;
+  }
+  if(previous<source.length)el.appendChild(document.createTextNode(source.slice(previous)));
+}
+function renderTutorialCopy(){
+  const lesson=TUTORIAL[tutorialStep],mode=tutorialReadingMode;
+  renderTutorialReading($('tutorialTitle'),lesson.title,mode);
+  renderTutorialReading($('tutorialText'),lesson.text,mode);
+  $('tutorialCanvas').setAttribute('aria-label',tutorialPlainCopy(lesson.title,mode)+'。'+tutorialPlainCopy(lesson.text,mode));
+}
+function setTutorialReadingMode(mode){
+  tutorialReadingMode=['kana','ruby','plain'].includes(mode)?mode:'ruby';
+  if(tutorialActive)renderTutorialCopy();
+}
+const DEMO_SINGLE=[[0,0]],DEMO_PAIR=[[0,0],[0,1]],DEMO_LINE=[[0,0],[0,1],[0,2]],DEMO_VERT=[[0,0],[1,0],[2,0]],DEMO_SQUARE=[[0,0],[0,1],[1,0],[1,1]],DEMO_BIG=Array.from({length:9},(_,i)=>[i/3|0,i%3]);
+const demoPiece=(shape,color)=>({shape,color});
+const demoRow=(b,r,n,color=0)=>{for(let c=0;c<n;c++)b[r][c]=color};
+const demoBoard=()=>Array.from({length:8},()=>Array(8).fill(null));
+const demoFullLines=b=>({rows:b.map((r,i)=>r.every(v=>v!==null)?i:-1).filter(i=>i>=0),cols:Array.from({length:8},(_,c)=>b.every(row=>row[c]!==null)?c:-1).filter(i=>i>=0)});
+function demoRemoveLines(b,lines){for(const r of lines.rows)for(let c=0;c<8;c++)b[r][c]=null;for(const c of lines.cols)for(let r=0;r<8;r++)b[r][c]=null;}
+function demoFits(b,p,r,c){return p.shape.every(([y,x])=>r+y<8&&c+x<8&&r+y>=0&&c+x>=0&&b[r+y][c+x]===null);}
+const DEMO_GRID={x:42,y:8,step:35,cell:32};
+const demoSlotX=i=>12+i*116;
+function demoTrayOrigin(p,i){const w=Math.max(...p.shape.map(v=>v[1]))+1,h=Math.max(...p.shape.map(v=>v[0]))+1;return {x:demoSlotX(i)+(104-w*16+2)/2,y:299+(44-h*16+2)/2};}
+function tutorialModel(index,t){
+  const b=demoBoard(),tray=[demoPiece(DEMO_PAIR,1),demoPiece(DEMO_SQUARE,2),demoPiece(DEMO_SINGLE,3)];
+  const m={b,tray,focus:-1,target:null,moving:null,flash:null,mark:null,status:'',badge:''};
+  // A staged drop: select, move, release, then clear complete rows/columns.
+  function drop(i,r,c,start=0){
+    const p=tray[i],elapsed=t-start;if(!p||elapsed<0)return;
+    const from=demoTrayOrigin(p,i),to={x:DEMO_GRID.x+DEMO_GRID.step*c,y:DEMO_GRID.y+DEMO_GRID.step*r};
+    if(elapsed<350){m.focus=i;m.status='ブロックを選ぶ';return;}
+    if(elapsed<1250){
+      const p0=Math.max(0,Math.min(1,(elapsed-350)/700)),k=p0*p0*(3-2*p0);
+      m.moving={p,x:from.x+(to.x-from.x)*k,y:from.y+(to.y-from.y)*k,step:16+(35-16)*k,cell:14+(32-14)*k};
+      m.target={p,r,c};m.focus=i;m.status='緑のマスに合わせる';return;
+    }
+    if(!demoFits(b,p,r,c))throw new Error('Invalid tutorial placement');
+    for(const [y,x] of p.shape)b[r+y][c+x]=p.color;
+    tray[i]=null;const lines=demoFullLines(b),clears=lines.rows.length+lines.cols.length;
+    m.status='配置できた！';
+    if(clears){
+      if(elapsed<1700){m.flash=lines;m.status='8マスがそろった！';}
+      else{demoRemoveLines(b,lines);m.status='ラインが消えた！';m.badge='LINE CLEAR!';}
+    }
+  }
+  if(index===0){demoRow(b,6,4);m.focus=t>=350?0:-1;m.status=t>=350?'好きなブロックを選ぼう':'下の3つを見てみよう';}
+  if(index===1){demoRow(b,6,5);b[3][2]=2;drop(0,6,5);}
+  if(index===2){demoRow(b,6,6);b[3][2]=2;drop(0,6,6);}
+  if(index===3){
+    b[2][2]=1;b[2][3]=1;b[4][4]=2;b[4][5]=2;b[5][4]=2;b[5][5]=2;
+    tray[0]=tray[1]=null;drop(2,7,7);
+    if(t>=1700){tray.splice(0,3,demoPiece(DEMO_LINE,4),demoPiece(DEMO_VERT,5),demoPiece(DEMO_SQUARE,1));m.status='新しい3つが登場！';m.badge='NEXT 3 BLOCKS';}
+  }
+  if(index===4){
+    demoRow(b,5,7,0);demoRow(b,7,7,2);b[1][2]=4;
+    tray[0]=demoPiece(DEMO_SINGLE,1);tray[1]=demoPiece(DEMO_SINGLE,3);tray[2]=demoPiece(DEMO_PAIR,4);
+    drop(0,5,7,0);
+    if(t>=1950){m.badge='1 COMBO';drop(1,7,7,1950);if(t>=3650){m.badge='2 COMBO!';m.status='続けて2回、ラインを消せた！';}}
+  }
+  if(index===5){demoRow(b,7,6);drop(0,7,6);if(t>=1700){m.badge='ALL CLEAR!';m.status='盤面が空っぽ！';}}
+  if(index===6){
+    demoRow(b,0,5);demoRow(b,1,4,1);demoRow(b,2,3,2);demoRow(b,5,3,4);b[6][0]=4;
+    tray[0]=demoPiece(DEMO_BIG,2);m.focus=0;if(t>=350)m.mark={r:3,c:5,w:3,h:3};m.status=t>=350?'3×3のスペースを残そう':'大きなブロックはどこに入るかな？';
+  }
+  if(index===7){
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===0)b[r][c]=(r+c)%5;
+    tray[0]=demoPiece(DEMO_SQUARE,2);tray[1]=demoPiece(DEMO_LINE,1);tray[2]=demoPiece(DEMO_VERT,4);
+    m.status='どのブロックも置けない';if(t>=600)m.badge='GAME OVER';
+  }
+  return m;
+}
+function cancelTutorialFrame(){if(tutorialFrame){cancelAnimationFrame(tutorialFrame);tutorialFrame=0;}}
+function stopTutorial(){cancelTutorialFrame();tutorialActive=false;}
+function paintTutorial(t){
+  tutorialTime=t;
+  const m=tutorialModel(tutorialStep,t),d=$('tutorialCanvas').getContext('2d'),style=getComputedStyle(document.body);
+  const theme=document.body.dataset.theme||'standard',pal=THEME_COLORS[theme], empty=style.getPropertyValue('--cell-empty').trim(),bg=style.getPropertyValue('--board-bg').trim(),panel=style.getPropertyValue('--piece-bg').trim(),ink=style.getPropertyValue('--text').trim(),accent=style.getPropertyValue('--accent').trim();
+  const {x,y,step,cell}=DEMO_GRID;
+  function rect(a,b,w,h,fill,stroke){d.fillStyle=fill;d.fillRect(a,b,w,h);if(stroke){d.strokeStyle=stroke;d.lineWidth=2;d.strokeRect(a+1,b+1,w-2,h-2);}}
+  function block(a,b,size,color){rect(a,b,size,size,color,'#ffffff70');}
+  function piece(p,a,b,st,sz){for(const [r,c] of p.shape)block(a+c*st,b+r*st,sz,pal[p.color]);}
+  d.clearRect(0,0,360,352);rect(x-4,y-4,285,285,bg);
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const v=m.b[r][c],a=x+c*step,b=y+r*step;if(v===null)rect(a,b,cell,cell,empty);else block(a,b,cell,pal[v]);}
+  if(m.mark){const {r,c,w,h}=m.mark;d.strokeStyle='#159b58';d.lineWidth=3;d.setLineDash([6,3]);d.strokeRect(x+c*step-1,y+r*step-1,w*step-1,h*step-1);d.setLineDash([]);}
+  if(m.target){const {p,r,c}=m.target;for(const [a,b] of p.shape)rect(x+(c+b)*step,y+(r+a)*step,cell,cell,'#22c55e66','#149447');}
+  if(m.flash){for(const r of m.flash.rows)for(let c=0;c<8;c++)rect(x+c*step,y+r*step,cell,cell,'#fef08a','#eab308');for(const c of m.flash.cols)for(let r=0;r<8;r++)rect(x+c*step,y+r*step,cell,cell,'#fef08a','#eab308');}
+  for(let i=0;i<3;i++){
+    const p=m.tray[i],sx=demoSlotX(i);rect(sx,295,104,52,panel,m.focus===i?accent:empty);
+    if(p&&!(m.moving&&m.focus===i)){const pos=demoTrayOrigin(p,i);piece(p,pos.x,pos.y,16,14);}
+    if(!p){d.fillStyle=ink;d.globalAlpha=.5;d.font='bold 16px sans-serif';d.textAlign='center';d.fillText('✓',sx+52,327);d.globalAlpha=1;}
+  }
+  if(m.moving){const a=m.moving;piece(a.p,a.x,a.y,a.step,a.cell);d.beginPath();d.arc(a.x+a.cell*.5,a.y+a.cell*.5,7,0,Math.PI*2);d.fillStyle='#ffffffb0';d.fill();d.lineWidth=2;d.strokeStyle='#243447';d.stroke();}
+  if(m.badge){rect(54,119,252,46,'#172033e8');d.fillStyle='#fff';d.font='bold 21px sans-serif';d.textAlign='center';d.fillText(m.badge,180,148);}
+  const status=$('tutorialStatus');if(status.textContent!==m.status)status.textContent=m.status;
+  if(motionPreference.matches)$('tutorialReplay').textContent=t===0?'結果を見る':'最初の状態';
+}
+function playTutorial(){
+  cancelTutorialFrame();paintTutorial(0);
+  if(motionPreference.matches)return;
+  const start=performance.now(),duration=TUTORIAL[tutorialStep].duration;
+  function tick(now){tutorialFrame=0;if(!tutorialActive)return;const elapsed=Math.min(duration,now-start);paintTutorial(elapsed);if(elapsed<duration)tutorialFrame=requestAnimationFrame(tick);}
+  tutorialFrame=requestAnimationFrame(tick);
+}
+function showTutorialStep(step){
+  tutorialStep=Math.max(0,Math.min(TUTORIAL.length-1,step));const lesson=TUTORIAL[tutorialStep];
+  $('tutorialProgress').textContent=(tutorialStep+1)+' / '+TUTORIAL.length;
+  renderTutorialCopy();
+  $('tutorialPrev').disabled=tutorialStep===0;$('tutorialNext').disabled=tutorialStep===TUTORIAL.length-1;
+  $('tutorialDone').classList.toggle('hidden',tutorialStep!==TUTORIAL.length-1);
+  $('tutorialReplay').textContent='↻ もう一度';playTutorial();
+}
 initTheme();startGame();
 // The saved theme is preselected on the opening flow. The board is initialized
 // behind the welcome screen, but play begins only after the theme is confirmed.
 function refreshMenuStats(){ $('menuBest').textContent=stats.bestScore.toLocaleString();$('menuCombo').textContent=stats.bestCombo.toLocaleString();$('menuPlays').textContent=stats.totalPlays.toLocaleString();$('menuAllClear').textContent=stats.bestAllClearStreak.toLocaleString(); }
 function showMenu(){
+  presentScore();
   toggleThemePanel(false);
   if(drag){drag=null;preview=null;removeDragGhost();renderPieces();requestDraw();}
   $('app').classList.add('hidden');$('welcome').classList.remove('hidden');$('welcome').classList.add('theme-step');
@@ -956,13 +1306,15 @@ function showMenu(){
   closeGuidePanels();refreshMenuStats();
 }
 function closeGuidePanels(){
-  ['menuHelpPanel','menuBlockGuidePanel','menuThinkingGuidePanel','menuStatsPanel'].forEach(id=>$(id).classList.add('hidden'));
-  ['menuTutorial','menuBlockGuide','menuThinkingGuide','menuStats'].forEach(id=>$(id).setAttribute('aria-pressed','false'));
+  stopTutorial();
+  ['menuHelpPanel','menuBlockGuidePanel','menuThinkingGuidePanel','menuStatsPanel','menuParentsPanel'].forEach(id=>$(id).classList.add('hidden'));
+  ['menuTutorial','menuBlockGuide','menuThinkingGuide','menuStats','menuParents'].forEach(id=>$(id).setAttribute('aria-pressed','false'));
 }
 function openGuidePanel(id,buttonId){
   const panel=$(id),wasOpen=!panel.classList.contains('hidden');
   closeGuidePanels();
   if(!wasOpen){panel.classList.remove('hidden');$(buttonId).setAttribute('aria-pressed','true');}
+  if(!wasOpen&&id==='menuHelpPanel'){tutorialActive=true;showTutorialStep(0);panel.scrollIntoView?.({block:'start',behavior:'auto'});}
   if(id==='menuStatsPanel')refreshMenuStats();
   if(id==='menuBlockGuidePanel')renderBlockGuide();
 }
@@ -1006,12 +1358,19 @@ function renderBlockGuide(){
   root.dataset.ready='true';
 }
 $('welcomeStart').addEventListener('click',()=>{ $('welcomeOpening').classList.add('hidden');$('welcomeTheme').classList.remove('hidden');$('welcome').classList.add('theme-step');refreshMenuStats(); });
-$('welcomeBack').addEventListener('click',()=>{$('welcomeTheme').classList.add('hidden');$('welcomeOpening').classList.remove('hidden');$('welcome').classList.remove('theme-step');});
-$('welcomeConfirm').addEventListener('click',()=>{$('welcome').classList.add('hidden');$('welcome').classList.remove('theme-step');$('app').classList.remove('hidden');startGame();});
+$('welcomeBack').addEventListener('click',()=>{closeGuidePanels();$('welcomeTheme').classList.add('hidden');$('welcomeOpening').classList.remove('hidden');$('welcome').classList.remove('theme-step');});
+$('welcomeConfirm').addEventListener('click',()=>{closeGuidePanels();$('welcome').classList.add('hidden');$('welcome').classList.remove('theme-step');$('app').classList.remove('hidden');startGame();});
 $('menuTutorial').addEventListener('click',()=>openGuidePanel('menuHelpPanel','menuTutorial'));
 $('menuBlockGuide').addEventListener('click',()=>openGuidePanel('menuBlockGuidePanel','menuBlockGuide'));
 $('menuThinkingGuide').addEventListener('click',()=>openGuidePanel('menuThinkingGuidePanel','menuThinkingGuide'));
 $('menuStats').addEventListener('click',()=>openGuidePanel('menuStatsPanel','menuStats'));
+$('menuParents').addEventListener('click',()=>openGuidePanel('menuParentsPanel','menuParents'));
+$('tutorialPrev').addEventListener('click',()=>{if(tutorialActive&&tutorialStep>0)showTutorialStep(tutorialStep-1);});
+$('tutorialNext').addEventListener('click',()=>{if(tutorialActive&&tutorialStep<TUTORIAL.length-1)showTutorialStep(tutorialStep+1);});
+$('tutorialReplay').addEventListener('click',()=>{if(!tutorialActive)return;if(motionPreference.matches){cancelTutorialFrame();paintTutorial(tutorialTime===0?TUTORIAL[tutorialStep].duration:0);}else playTutorial();});
+$('tutorialDone').addEventListener('click',()=>{closeGuidePanels();$('welcomeTheme').scrollTop=0;});
+$('tutorialClose').addEventListener('click',()=>{closeGuidePanels();$('welcomeTheme').scrollTop=0;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tutorialActive){cancelTutorialFrame();paintTutorial(TUTORIAL[tutorialStep].duration);}});
 $('logoHome').addEventListener('click',()=>{if(!ended){if(!confirm('メニューに戻ると、現在のゲームは終了します。メニューに戻りますか？'))return;}showMenu();});
 })();
 </script></body></html>
